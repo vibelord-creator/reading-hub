@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Reading Quiz — December 12, 2026</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .75rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2rem 0 .75rem;
+    padding: .5rem .75rem;
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: .9rem;
+  }
+  .q-num {
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: .4rem;
+  }
+  .q-text { font-size: .98rem; }
+  textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .6rem .75rem;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: .75rem;
+    resize: vertical;
+    min-height: 60px;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .feedback {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .feedback.partial { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .feedback.missed { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.35); }
+  .feedback .verdict { font-weight: 600; margin-bottom: .35rem; }
+  .feedback.correct .verdict { color: var(--green); }
+  .feedback.partial .verdict { color: var(--amber); }
+  .feedback.missed .verdict { color: var(--red); }
+  .feedback .key-terms { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .feedback .answer { margin-top: .35rem; color: var(--text); }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 85%, rgba(15,18,22,0));
+    padding: 1rem 0 .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .score-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-detail { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .bucket { margin-top: .75rem; font-size: .92rem; }
+  .scoring-guide {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--panel-2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .scoring-guide h3 { margin-top: 0; font-size: 1rem; }
+  .scoring-guide ul { margin: .5rem 0; padding-left: 1.4rem; }
+  .scoring-guide li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-style: italic; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Reading Comprehension Quiz</h1>
+    <div class="sub">Saturday, December 12, 2026 — Episode Daily_Reading_2026-12-12.mp3</div>
+    <div class="meta">
+      <span>23 questions</span>
+      <span>4 sections</span>
+      <span>Suggested time: 10–12 min</span>
+    </div>
+  </header>
+
+  <p style="color: var(--muted); font-size: .92rem;">
+    Type what you remember. Click <strong>Grade</strong> when done. Feedback is keyword-based:
+    <span style="color: var(--green);">green</span> = hit the key terms,
+    <span style="color: var(--amber);">amber</span> = partial,
+    <span style="color: var(--red);">red</span> = missed. You'll see the full answer either way.
+  </p>
+
+  <h2>Section A — Recall (numbers and facts)</h2>
+
+  <div class="q" data-id="1" data-keys="orforglipron;diabetes" data-threshold="2">
+    <div class="q-text"><span class="q-num">1.</span> What is Lilly&#x27;s oral GLP-1 Foundayo&#x27;s generic name, and what new indication did the FDA approve on Friday?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="2" data-keys="538;placebo;six" data-threshold="2">
+    <div class="q-text"><span class="q-num">2.</span> Otsuka&#x27;s ulotaront Phase III: how many patients, what comparator, and how long?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="3" data-keys="79;21" data-threshold="2">
+    <div class="q-text"><span class="q-num">3.</span> In the a16z/OpenRouter data, what share of tokens do AI agents consume, and what share of generations?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="4" data-keys="93;28" data-threshold="2">
+    <div class="q-text"><span class="q-num">4.</span> What share of agent input tokens are read from cache, versus humans?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="5" data-keys="7;expense" data-threshold="2">
+    <div class="q-text"><span class="q-num">5.</span> The JPMorgan Chase small-business study: what was adopters&#x27; excess revenue growth by month 18, and what one clause undercuts the causal headline?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="6" data-keys="18" data-threshold="1">
+    <div class="q-text"><span class="q-num">6.</span> What is PNC&#x27;s estimate of the monthly US employment breakeven?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="7" data-keys="58;50" data-threshold="2">
+    <div class="q-text"><span class="q-num">7.</span> What was the confidence vote that installed Gadi Eisenkot as Israel&#x27;s prime minister?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="8" data-keys="48;17" data-threshold="2">
+    <div class="q-text"><span class="q-num">8.</span> In the Penn study Andrew Ng cited, how much better did chatbot users do on practice problems, and how much worse on the closed-book exam?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="9" data-keys="october;shutdown" data-threshold="2">
+    <div class="q-text"><span class="q-num">9.</span> Which month is missing from the BLS inflation series for both 2025 and 2026, and why?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="10" data-keys="2.2;200" data-threshold="2">
+    <div class="q-text"><span class="q-num">10.</span> In the Pinnacle-Artiva reverse merger, what share do Artiva shareholders keep and how big is the pre-close cash dividend?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section B — Frameworks</h2>
+
+  <div class="q" data-id="11" data-keys="copy;later" data-threshold="2">
+    <div class="q-text"><span class="q-num">11.</span> Explain harvest now, decrypt later in one or two sentences.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="12" data-keys="food;energy;core" data-threshold="2">
+    <div class="q-text"><span class="q-num">12.</span> Headline vs core inflation: what does core remove, and why is &#x27;oil down, core up&#x27; the less comfortable mix?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="13" data-keys="probab;asymmetr" data-threshold="1">
+    <div class="q-text"><span class="q-num">13.</span> Why do repeated walked-back tariff threats move markets less each time, and what is the hidden risk?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="14" data-keys="positive predictive;prevalence;rare" data-threshold="1">
+    <div class="q-text"><span class="q-num">14.</span> Why does positive predictive value, not sensitivity, decide whether a screening test wins coverage?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="15" data-keys="3000;one in seven;1 in 7" data-threshold="1">
+    <div class="q-text"><span class="q-num">15.</span> Screen 100,000 people with 500 cancers using a test with 97% specificity. Roughly how many false positives, and what share of positives are real?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="16" data-keys="surrogate;outcome" data-threshold="2">
+    <div class="q-text"><span class="q-num">16.</span> What is the difference between a surrogate marker and a hard outcome, and which did Lilly&#x27;s cardiovascular language refer to?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section C — Connections</h2>
+
+  <div class="q" data-id="17" data-keys="hike;data" data-threshold="2">
+    <div class="q-text"><span class="q-num">17.</span> Connect the Fed&#x27;s hike on Thursday with the SF Fed&#x27;s &#x27;anchored expectations&#x27; paper and the shutdown deadline.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="18" data-keys="retatrutide;oral" data-threshold="2">
+    <div class="q-text"><span class="q-num">18.</span> How do Thursday&#x27;s retatrutide result and Friday&#x27;s Foundayo approval fit together in Lilly&#x27;s strategy?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="19" data-keys="nsa;pause" data-threshold="2">
+    <div class="q-text"><span class="q-num">19.</span> Trace the encryption story across Wednesday, Thursday and Saturday&#x27;s digests.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="20" data-keys="mbx;otsuka" data-threshold="2">
+    <div class="q-text"><span class="q-num">20.</span> Contrast how MBX (Thursday) and Otsuka (today) reported their trial news.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section D — Action items</h2>
+
+  <div class="q" data-id="21" data-keys="closed" data-threshold="1">
+    <div class="q-text"><span class="q-num">21.</span> What should you do before reviewing notes for the exam on the 19th, and why?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="22" data-keys="post-quantum;own" data-threshold="2">
+    <div class="q-text"><span class="q-num">22.</span> What question goes on your diligence checklist from today&#x27;s cryptography story?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="23" data-keys="range;vote" data-threshold="1">
+    <div class="q-text"><span class="q-num">23.</span> What two details should you pull from the actual Fed statement before quoting the hike?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div>Score</div>
+    <div class="score-big"><span id="scoreCorrect">0</span> / 23 correct · <span id="scorePartial">0</span> partial</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="bucket" id="scoreBucket"></div>
+  </div>
+
+  <div class="actions">
+    <button id="gradeBtn">Grade my quiz</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <span class="score-detail" id="progressText" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="scoring-guide">
+    <h3>Self-scoring buckets</h3>
+    <ul>
+      <li><strong>18–23 correct:</strong> You internalized the material. You could brief a partner Monday morning.</li>
+      <li><strong>13–17 correct:</strong> Solid recall but the cross-article connections need another pass.</li>
+      <li><strong>8–12 correct:</strong> Skim the script transcript before re-listening — frameworks need a second pass.</li>
+      <li><strong>Below 8:</strong> Re-listen at 0.9x with the script open. Quiz again Tuesday.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Full answers keyed by question id
+const ANSWERS = {
+  1: "Orforglipron. Approved for type 2 diabetes, about eight months after its weight-management approval, backed by the Phase III ACHIEVE programme (6,000+ patients).",
+  2: "538 adults with acute schizophrenia, randomised to 75 mg or 100 mg or placebo, for six weeks. Second Phase III failure for the TAAR1 mechanism.",
+  3: "Agents are 79% of tokens but only 21% of generations, and use about 10x the weekly tokens of humans.",
+  4: "93% for agents versus about 28% for humans. Agent token pricing is down almost 90% YTD, mostly from caching.",
+  5: "About 7% excess revenue growth, but expenses grew nearly as much, so the profit effect is roughly zero. It is also observational.",
+  6: "Roughly 18,000 jobs a month, down from 150,000-200,000 when population and immigration growth were strong.",
+  7: "58 to 50 with 11 abstentions. 58 of 120 is not a majority, so the government is fragile.",
+  8: "48% better on practice problems, 17% lower on the closed-book exam, and they did not realise they had learned less.",
+  9: "October, because of the 2025 government shutdown.",
+  10: "2.2% of the combined company, plus a contingent value right on any AlloNK asset sale, and a $200M cash dividend.",
+  11: "An adversary copies encrypted data today and stores it until the encryption can be broken, then decrypts later. Exposure depends on how long the data stays sensitive, which is why health data cannot wait for a working attack.",
+  12: "Core strips out food and energy. Oil falling while core rises means the sticky, wage-and-rent part is getting worse, which is what the Fed actually targets.",
+  13: "Markets price the probability-weighted outcome; each walk-back cuts the probability. The risk is asymmetric: if a threat is ever carried out, the move is violent because nobody is positioned for it.",
+  14: "Sensitivity and specificity are computed knowing who has disease; PPV answers 'I tested positive, do I have it?' and collapses when disease is rare (low prevalence).",
+  15: "About 3,000 false positives (3% of 99,500) against 500 real finds, so roughly one positive in seven is real.",
+  16: "A surrogate is an easy-to-measure proxy (HbA1c, cholesterol, blood pressure); a hard outcome is the event itself (heart attack, stroke, death). Lilly cited surrogate markers, with no CV outcomes trial.",
+  17: "The Fed is still hiking and signalling more, while judging expectations with data that has holes from the last shutdown, and Congress came close to another one. Working assumption: higher for longer.",
+  18: "Retatrutide beat Lilly's own Zepbound (about 26% vs 20% weight loss) while oral Foundayo targets the access-constrained market. Two layers of one franchise, both reported without adverse-event or discontinuation data.",
+  19: "Wed: NSA quietly vetting models; Anthropic bans Claude from encryption-vulnerability research. Thu: both labs pull their migration to H1 2027. Sat: NSA reportedly directs a pause on AI cryptography research; big tech joins the statement.",
+  20: "MBX moved 64% on data with no dose, n or weight-loss figure. Otsuka reported a failure with n, both doses, comparator and duration. The company with good news told you less.",
+  21: "A closed-book self-test, because the learning deficit from tool use is invisible from the inside; only unaided testing measures it.",
+  22: "What is your post-quantum migration timeline, and who owns it?",
+  23: "The target range and the vote split (and check whether the Senate funding vote passed)."
+};
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/[,$%]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function matchKeys(userInput, keys) {
+  const norm = normalize(userInput);
+  if (!norm) return 0;
+  let hits = 0;
+  for (const k of keys) {
+    const needle = normalize(k);
+    if (!needle) continue;
+    if (norm.includes(needle)) hits++;
+  }
+  return hits;
+}
+
+function gradeOne(qEl) {
+  const ta = qEl.querySelector("textarea");
+  const fb = qEl.querySelector(".feedback");
+  const id = qEl.dataset.id;
+  const keys = (qEl.dataset.keys || "").split(";").filter(Boolean);
+  const threshold = parseInt(qEl.dataset.threshold || "1", 10);
+  const hits = matchKeys(ta.value, keys);
+  const totalKeys = keys.length;
+  const fullAnswer = ANSWERS[id] || "";
+
+  let verdictClass = "missed";
+  let verdictText = "Missed";
+  let scoreCategory = "missed";
+
+  if (ta.value.trim().length === 0) {
+    verdictClass = "missed";
+    verdictText = "No answer";
+    scoreCategory = "missed";
+  } else if (hits >= threshold) {
+    verdictClass = "correct";
+    verdictText = `Correct (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "correct";
+  } else if (hits > 0) {
+    verdictClass = "partial";
+    verdictText = `Partial (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "partial";
+  }
+
+  fb.className = "feedback show " + verdictClass;
+  fb.innerHTML = `
+    <div class="verdict">${verdictText}</div>
+    <div class="answer"><strong>Full answer:</strong> ${fullAnswer}</div>
+    <div class="key-terms">Key terms looked for: ${keys.join(", ")}</div>
+  `;
+
+  return scoreCategory;
+}
+
+function grade() {
+  const qs = document.querySelectorAll(".q");
+  let correct = 0;
+  let partial = 0;
+  let missed = 0;
+  qs.forEach((q) => {
+    const cat = gradeOne(q);
+    if (cat === "correct") correct++;
+    else if (cat === "partial") partial++;
+    else missed++;
+  });
+  const total = qs.length;
+
+  const panel = document.getElementById("scorePanel");
+  panel.classList.add("show");
+  document.getElementById("scoreCorrect").textContent = correct;
+  document.getElementById("scorePartial").textContent = partial;
+  document.getElementById("scoreDetail").textContent =
+    `${correct} correct · ${partial} partial · ${missed} missed out of ${total}`;
+
+  let bucketText = "";
+  if (correct >= 18) {
+    bucketText = "Bucket: 18–23 — You internalized the material. You could brief a partner Monday morning.";
+  } else if (correct >= 13) {
+    bucketText = "Bucket: 13–17 — Solid recall; re-listen to the cross-article connections (Section C).";
+  } else if (correct >= 8) {
+    bucketText = "Bucket: 8–12 — Skim the script; frameworks need another pass.";
+  } else {
+    bucketText = "Bucket: Below 8 — Re-listen at 0.9x with the script open. Quiz again Tuesday.";
+  }
+  document.getElementById("scoreBucket").textContent = bucketText;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reset() {
+  document.querySelectorAll(".q").forEach((q) => {
+    q.querySelector("textarea").value = "";
+    const fb = q.querySelector(".feedback");
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const panel = document.getElementById("scorePanel");
+  panel.classList.remove("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+// Live progress
+const progress = document.getElementById("progressText");
+function updateProgress() {
+  const tas = document.querySelectorAll("textarea");
+  let filled = 0;
+  tas.forEach((t) => { if (t.value.trim()) filled++; });
+  progress.textContent = `${filled} / ${tas.length} answered`;
+}
+document.querySelectorAll("textarea").forEach((t) => {
+  t.addEventListener("input", updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>
