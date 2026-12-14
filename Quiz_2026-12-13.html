@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Reading Quiz — December 13, 2026</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .75rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2rem 0 .75rem;
+    padding: .5rem .75rem;
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: .9rem;
+  }
+  .q-num {
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: .4rem;
+  }
+  .q-text { font-size: .98rem; }
+  textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .6rem .75rem;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: .75rem;
+    resize: vertical;
+    min-height: 60px;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .feedback {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .feedback.partial { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .feedback.missed { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.35); }
+  .feedback .verdict { font-weight: 600; margin-bottom: .35rem; }
+  .feedback.correct .verdict { color: var(--green); }
+  .feedback.partial .verdict { color: var(--amber); }
+  .feedback.missed .verdict { color: var(--red); }
+  .feedback .key-terms { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .feedback .answer { margin-top: .35rem; color: var(--text); }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 85%, rgba(15,18,22,0));
+    padding: 1rem 0 .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .score-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-detail { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .bucket { margin-top: .75rem; font-size: .92rem; }
+  .scoring-guide {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--panel-2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .scoring-guide h3 { margin-top: 0; font-size: 1rem; }
+  .scoring-guide ul { margin: .5rem 0; padding-left: 1.4rem; }
+  .scoring-guide li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-style: italic; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Reading Comprehension Quiz</h1>
+    <div class="sub">Sunday, December 13, 2026 — Episode Daily_Reading_2026-12-13.mp3</div>
+    <div class="meta">
+      <span>24 questions</span>
+      <span>4 sections</span>
+      <span>Suggested time: 10–12 min</span>
+    </div>
+  </header>
+
+  <p style="color: var(--muted); font-size: .92rem;">
+    Type what you remember. Click <strong>Grade</strong> when done. Feedback is keyword-based:
+    <span style="color: var(--green);">green</span> = hit the key terms,
+    <span style="color: var(--amber);">amber</span> = partial,
+    <span style="color: var(--red);">red</span> = missed. You'll see the full answer either way.
+  </p>
+
+  <h2>Section A — Recall (numbers and facts)</h2>
+
+  <div class="q" data-id="1" data-keys="2027;march" data-threshold="2">
+    <div class="q-text"><span class="q-num">1.</span> Where did Congress push the bigger budget fights, and until when does funding now run, per the Times?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="2" data-keys="58;50;11" data-threshold="3">
+    <div class="q-text"><span class="q-num">2.</span> What was the Israeli confidence vote for Gadi Eisenkot, and how many abstentions?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="3" data-keys="50;six;arab" data-threshold="2">
+    <div class="q-text"><span class="q-num">3.</span> How many seats does Eisenkot&#x27;s coalition hold, across how many parties, and whose votes got it over the line?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="4" data-keys="xi;trump;no" data-threshold="2">
+    <div class="q-text"><span class="q-num">4.</span> Who is heading to Miami, to meet whom, and what did the newsletter say about deliverables?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="5" data-keys="48;17" data-threshold="2">
+    <div class="q-text"><span class="q-num">5.</span> What did the Penn study find for students using a GPT-4 chatbot, on practice problems and on the closed-book exam?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="6" data-keys="billion;source" data-threshold="1">
+    <div class="q-text"><span class="q-num">6.</span> What is the one figure the JAMA Summit Report on obesity gives, and what is wrong with it?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="7" data-keys="0.03;1.00;three cents;one dollar" data-threshold="1">
+    <div class="q-text"><span class="q-num">7.</span> What does Amazon&#x27;s Ergo charge per million cached input tokens, versus normal input?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="8" data-keys="october;2025;shutdown" data-threshold="2">
+    <div class="q-text"><span class="q-num">8.</span> Which data month is missing from the inflation series, for which years, and why?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section B — Frameworks and mechanisms</h2>
+
+  <div class="q" data-id="9" data-keys="existing;deadline;date" data-threshold="1">
+    <div class="q-text"><span class="q-num">9.</span> Explain why a continuing resolution moves risk rather than resolving it.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="10" data-keys="margin;price;cut" data-threshold="2">
+    <div class="q-text"><span class="q-num">10.</span> Why do tariff policy and monetary policy pull against each other?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="11" data-keys="causal;knew;causation" data-threshold="2">
+    <div class="q-text"><span class="q-num">11.</span> What are the two things that made tobacco liability work, and why does that matter for the social-media-as-tobacco thesis?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="12" data-keys="demand;entry;liability" data-threshold="3">
+    <div class="q-text"><span class="q-num">12.</span> Name the three things regulation does to a market.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="13" data-keys="surrogate;outcome;rankin;infarct;disability" data-threshold="2">
+    <div class="q-text"><span class="q-num">13.</span> What is the difference between a surrogate and an outcome, using the stroke cooling trials as the example?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="14" data-keys="power;confidence interval;underpowered" data-threshold="1">
+    <div class="q-text"><span class="q-num">14.</span> Why might &#x27;may not reduce&#x27; in the mammography study not mean &#x27;no benefit&#x27;, and what number settles it?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="15" data-keys="endpoint;comparator;absolute;interval" data-threshold="3">
+    <div class="q-text"><span class="q-num">15.</span> List the four questions to ask of any medical headline.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section C — Cross-temporal connections</h2>
+
+  <div class="q" data-id="16" data-keys="hike;anchored;core;higher" data-threshold="2">
+    <div class="q-text"><span class="q-num">16.</span> How has the week&#x27;s news moved the case for 2027 rate cuts, from Thursday to today?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="17" data-keys="verify;plurality;thin;narrow" data-threshold="1">
+    <div class="q-text"><span class="q-num">17.</span> What lesson did Thursday&#x27;s Israel coverage teach, and what did today add?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="18" data-keys="military;classified;own" data-threshold="2">
+    <div class="q-text"><span class="q-num">18.</span> What does the NSA directive cover, and what does that mean for health systems and payers?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="19" data-keys="cache;93;profit;margin" data-threshold="2">
+    <div class="q-text"><span class="q-num">19.</span> Connect the AI-agent cost thread across a16z, Ergo and McKinsey. What is still missing?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="20" data-keys="baseline;mistakes;checks" data-threshold="1">
+    <div class="q-text"><span class="q-num">20.</span> What is the open question about Claude Duet&#x27;s claim to ask permission a third less often?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section D — Action items</h2>
+
+  <div class="q" data-id="21" data-keys="closed;timed;invisible" data-threshold="1">
+    <div class="q-text"><span class="q-num">21.</span> What should you do before opening notes for the exam on the 19th, and why today?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="22" data-keys="deliverable;noise" data-threshold="1">
+    <div class="q-text"><span class="q-num">22.</span> What should you watch for at the Miami summit, and what if it is absent?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="23" data-keys="state;require;lever" data-threshold="2">
+    <div class="q-text"><span class="q-num">23.</span> What goes on your state-bill tracker, column by column?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="24" data-keys="white house;rarely;chickens;already" data-threshold="1">
+    <div class="q-text"><span class="q-num">24.</span> Give the strongest argument against treating the Democratic tariff-repeal push as a 2027 margin tailwind.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div>Score</div>
+    <div class="score-big"><span id="scoreCorrect">0</span> / 24 correct · <span id="scorePartial">0</span> partial</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="bucket" id="scoreBucket"></div>
+  </div>
+
+  <div class="actions">
+    <button id="gradeBtn">Grade my quiz</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <span class="score-detail" id="progressText" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="scoring-guide">
+    <h3>Self-scoring buckets</h3>
+    <ul>
+      <li><strong>18–24 correct:</strong> You internalized the material. You could brief a partner Monday morning.</li>
+      <li><strong>13–17 correct:</strong> Solid recall but the cross-article connections need another pass.</li>
+      <li><strong>8–12 correct:</strong> Skim the script transcript before re-listening — frameworks need a second pass.</li>
+      <li><strong>Below 8:</strong> Re-listen at 0.9x with the script open. Quiz again Wednesday.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Full answers keyed by question id
+const ANSWERS = {
+  1: "Into <strong>2027</strong>. The government was kept open with hours to spare, and the New York Times says funding runs to <strong>March</strong>. The blurb gave no dollar amounts and no length of extension, so March is the only date to quote.",
+  2: "<strong>58 to 50</strong>, with <strong>11 abstentions</strong>, in a parliament of 120.",
+  3: "<strong>50 seats</strong> across <strong>six parties</strong>. It cleared only with <strong>eight Arab lawmakers</strong> from outside the coalition, which makes it a plurality government vulnerable to a single defection.",
+  4: "<strong>Xi Jinping</strong> is heading to Miami to meet <strong>President Trump</strong>. The item was framing only: no agenda, <strong>no deliverables</strong>, no trade figures.",
+  5: "<strong>48% better</strong> on practice problems, <strong>17% worse</strong> on the later closed-book exam, and they did not realise they had learned less. Four studies point the same way, but none gives a bankable effect size.",
+  6: "<strong>More than 1 billion people</strong> worldwide, with <strong>no source</strong>, year or definition. The report is a consensus document on the promise and limits of GLP-1s, not new trial data.",
+  7: "<strong>$0.03</strong> per million cached input tokens against <strong>$1.00</strong> for normal input (and $3.00 for output). Ergo is 1.1 trillion parameters, 55 billion active.",
+  8: "<strong>October</strong> is missing for both <strong>2025</strong> and 2026 because of the <strong>2025 shutdown</strong>, so the October year-over-year comparison does not exist.",
+  9: "A continuing resolution funds agencies at roughly <strong>existing levels</strong> for a fixed window instead of passing real appropriations. It removes shutdown risk today and recreates it on a <strong>new date</strong>, so markets re-price the same risk at every cliff.",
+  10: "A tariff is a tax at the border. The importer absorbs it (<strong>margin</strong>) or passes it on (<strong>price</strong>, which lands in CPI). Tariff-driven price rises make it hard for the Fed to <strong>cut</strong>, even if growth slows.",
+  11: "A demonstrated <strong>causal</strong> link plus evidence the companies <strong>knew</strong>, which became mass tort damages and ad bans. Without established <strong>causation</strong> the legal path is far narrower, and that is the whole valuation question.",
+  12: "It creates <strong>demand</strong> (mandating or reimbursing), raises the cost of <strong>entry</strong> (compliance), and allocates <strong>liability</strong> (who pays when something goes wrong). Psychedelics = demand; state AI rules = entry cost; social media suits = liability.",
+  13: "A surrogate is easy to measure and believed to track what matters; an outcome is the thing itself. For stroke, 90-day <strong>disability</strong> on the modified <strong>Rankin</strong> Scale is an outcome; <strong>infarct</strong> size on a scan is a surrogate. The email did not say which was primary.",
+  14: "A study can miss a benefit because it is too small: low statistical <strong>power</strong>. Absence of evidence is not evidence of absence. The <strong>confidence interval</strong> settles it: narrow and around zero means probably no benefit; wide means the study could not tell.",
+  15: "What was the <strong>endpoint</strong> (surrogate or outcome)? What was the <strong>comparator</strong>? What was the <strong>absolute</strong> difference? How wide was the confidence <strong>interval</strong>?",
+  16: "Thursday the Fed <strong>hiked</strong> for the second time in three months and signalled two more, and Lynch argued rates stay <strong>higher</strong>. Friday the SF Fed called expectations <strong>anchored</strong> while inflation rises. Today <strong>core</strong> stays hot and the budget fight is deferred. Every piece pushed against cuts.",
+  17: "Thursday three sources described three states of the world, so <strong>verify</strong> outcomes before repeating them. Today adds that a <strong>narrow</strong> 58-50 vote makes a <strong>plurality</strong> government, not a durable one.",
+  18: "Only <strong>military and classified</strong> systems. Everyone else, including every health system and payer, is left to assess its <strong>own</strong> risk. Still no technical detail is published; the trend is more corporate action, no more evidence.",
+  19: "a16z: agents read <strong>93%</strong> of input from <strong>cache</strong>; prices fell almost 90%, mostly billing design. Ergo prices cached input at 3 cents. McKinsey's framework has no cost figures. Missing: <strong>profit</strong> evidence; the JPMorgan control-group study showed roughly zero <strong>margin</strong> effect.",
+  20: "There is no <strong>baseline</strong>, and nobody says whether fewer prompts means fewer <strong>mistakes</strong> or just fewer <strong>checks</strong>.",
+  21: "Sit a <strong>timed, closed-book</strong> practice set first. The learning gap from tool use is <strong>invisible</strong> from the inside; measuring it today leaves five days to fix it.",
+  22: "A concrete <strong>deliverable</strong>: tariff schedules, purchase commitments, export rules. With none, treat the meeting as <strong>noise</strong> for China-exposed pharma and CDMO names.",
+  23: "The <strong>state</strong>, what the bill <strong>requires</strong>, and which regulation <strong>lever</strong> it pulls: demand, cost of entry or liability. It becomes the regulatory section of a clinical AI diligence memo.",
+  24: "A party without the <strong>White House</strong> <strong>rarely</strong> turns repeal into law, and markets have <strong>already</strong> discounted tariff threats (the 'Trump Always <strong>Chickens</strong> Out' trade). The bear case is that nothing changes; only a vote count or a Miami deliverable would shift it."
+};
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/[,$%]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function matchKeys(userInput, keys) {
+  const norm = normalize(userInput);
+  if (!norm) return 0;
+  let hits = 0;
+  for (const k of keys) {
+    const needle = normalize(k);
+    if (!needle) continue;
+    if (norm.includes(needle)) hits++;
+  }
+  return hits;
+}
+
+function gradeOne(qEl) {
+  const ta = qEl.querySelector("textarea");
+  const fb = qEl.querySelector(".feedback");
+  const id = qEl.dataset.id;
+  const keys = (qEl.dataset.keys || "").split(";").filter(Boolean);
+  const threshold = parseInt(qEl.dataset.threshold || "1", 10);
+  const hits = matchKeys(ta.value, keys);
+  const totalKeys = keys.length;
+  const fullAnswer = ANSWERS[id] || "";
+
+  let verdictClass = "missed";
+  let verdictText = "Missed";
+  let scoreCategory = "missed";
+
+  if (ta.value.trim().length === 0) {
+    verdictClass = "missed";
+    verdictText = "No answer";
+    scoreCategory = "missed";
+  } else if (hits >= threshold) {
+    verdictClass = "correct";
+    verdictText = `Correct (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "correct";
+  } else if (hits > 0) {
+    verdictClass = "partial";
+    verdictText = `Partial (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "partial";
+  }
+
+  fb.className = "feedback show " + verdictClass;
+  fb.innerHTML = `
+    <div class="verdict">${verdictText}</div>
+    <div class="answer"><strong>Full answer:</strong> ${fullAnswer}</div>
+    <div class="key-terms">Key terms looked for: ${keys.join(", ")}</div>
+  `;
+
+  return scoreCategory;
+}
+
+function grade() {
+  const qs = document.querySelectorAll(".q");
+  let correct = 0;
+  let partial = 0;
+  let missed = 0;
+  qs.forEach((q) => {
+    const cat = gradeOne(q);
+    if (cat === "correct") correct++;
+    else if (cat === "partial") partial++;
+    else missed++;
+  });
+  const total = qs.length;
+
+  const panel = document.getElementById("scorePanel");
+  panel.classList.add("show");
+  document.getElementById("scoreCorrect").textContent = correct;
+  document.getElementById("scorePartial").textContent = partial;
+  document.getElementById("scoreDetail").textContent =
+    `${correct} correct · ${partial} partial · ${missed} missed out of ${total}`;
+
+  let bucketText = "";
+  if (correct >= 18) {
+    bucketText = "Bucket: 18–24 — You internalized the material. You could brief a partner Monday morning.";
+  } else if (correct >= 13) {
+    bucketText = "Bucket: 13–17 — Solid recall; re-listen to the cross-article connections (Section C).";
+  } else if (correct >= 8) {
+    bucketText = "Bucket: 8–12 — Skim the script; frameworks need another pass.";
+  } else {
+    bucketText = "Bucket: Below 8 — Re-listen at 0.9x with the script open. Quiz again Wednesday.";
+  }
+  document.getElementById("scoreBucket").textContent = bucketText;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reset() {
+  document.querySelectorAll(".q").forEach((q) => {
+    q.querySelector("textarea").value = "";
+    const fb = q.querySelector(".feedback");
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const panel = document.getElementById("scorePanel");
+  panel.classList.remove("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+// Live progress
+const progress = document.getElementById("progressText");
+function updateProgress() {
+  const tas = document.querySelectorAll("textarea");
+  let filled = 0;
+  tas.forEach((t) => { if (t.value.trim()) filled++; });
+  progress.textContent = `${filled} / ${tas.length} answered`;
+}
+document.querySelectorAll("textarea").forEach((t) => {
+  t.addEventListener("input", updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>

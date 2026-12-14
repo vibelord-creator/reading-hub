@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Reading Quiz — December 6, 2026</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .75rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2rem 0 .75rem;
+    padding: .5rem .75rem;
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: .9rem;
+  }
+  .q-num {
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: .4rem;
+  }
+  .q-text { font-size: .98rem; }
+  textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .6rem .75rem;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: .75rem;
+    resize: vertical;
+    min-height: 60px;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .feedback {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .feedback.partial { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .feedback.missed { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.35); }
+  .feedback .verdict { font-weight: 600; margin-bottom: .35rem; }
+  .feedback.correct .verdict { color: var(--green); }
+  .feedback.partial .verdict { color: var(--amber); }
+  .feedback.missed .verdict { color: var(--red); }
+  .feedback .key-terms { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .feedback .answer { margin-top: .35rem; color: var(--text); }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 85%, rgba(15,18,22,0));
+    padding: 1rem 0 .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .score-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-detail { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .bucket { margin-top: .75rem; font-size: .92rem; }
+  .scoring-guide {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--panel-2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .scoring-guide h3 { margin-top: 0; font-size: 1rem; }
+  .scoring-guide ul { margin: .5rem 0; padding-left: 1.4rem; }
+  .scoring-guide li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-style: italic; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Reading Comprehension Quiz</h1>
+    <div class="sub">Sunday, December 6, 2026 — Episode Daily_Reading_2026-12-06.mp3</div>
+    <div class="meta">
+      <span>25 questions</span>
+      <span>4 sections</span>
+      <span>Suggested time: 10–12 min</span>
+    </div>
+  </header>
+
+  <p style="color: var(--muted); font-size: .92rem;">
+    Type what you remember. Click <strong>Grade</strong> when done. Feedback is keyword-based:
+    <span style="color: var(--green);">green</span> = hit the key terms,
+    <span style="color: var(--amber);">amber</span> = partial,
+    <span style="color: var(--red);">red</span> = missed. You'll see the full answer either way.
+  </p>
+
+  <h2>Section A — Recall (numbers and facts)</h2>
+  <div class="q" data-id="1" data-keys="7.8;2.4" data-threshold="2">
+    <div class="q-text"><span class="q-num">1.</span> How much did Nvidia stock fall on Friday, and how much did the Nasdaq fall?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="2" data-keys="material weakness;internal control" data-threshold="1">
+    <div class="q-text"><span class="q-num">2.</span> What reason did Nvidia give for delaying its quarterly filing?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="3" data-keys="6000;6,000;million" data-threshold="2">
+    <div class="q-text"><span class="q-num">3.</span> What were the two November labour-market numbers in the episode?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="4" data-keys="17;7;100" data-threshold="2">
+    <div class="q-text"><span class="q-num">4.</span> How long has Brian Moynihan led Bank of America, and how has the stock done over five years versus peers?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="5" data-keys="1.3;trillion" data-threshold="2">
+    <div class="q-text"><span class="q-num">5.</span> What record profit did banking earn in 2025, per McKinsey&#x27;s Global Banking Annual Review?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="6" data-keys="200;1.5;3.5" data-threshold="2">
+    <div class="q-text"><span class="q-num">6.</span> How large are annual card transaction (interchange) fees, and what is the typical range per swipe?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="7" data-keys="2.5;cognizant" data-threshold="2">
+    <div class="q-text"><span class="q-num">7.</span> How many policies does illumifin administer, and who bought it?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="8" data-keys="3;three;15" data-threshold="2">
+    <div class="q-text"><span class="q-num">8.</span> GPT-6.2 Astra lands within how many points of Claude Fable 5.2, at what share of the cost per task?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="9" data-keys="hour;two;200" data-threshold="2">
+    <div class="q-text"><span class="q-num">9.</span> Java4Shell: how long to find the bug, how long to a working exploit, and what token cost?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="10" data-keys="439;19;55" data-threshold="2">
+    <div class="q-text"><span class="q-num">10.</span> Group benefits brokerages: how many acquisitions in the first three quarters, how much down year on year, and what share did the top 10% of buyers do?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <h2>Section B — Frameworks</h2>
+  <div class="q" data-id="11" data-keys="process;plumbing;error" data-threshold="2">
+    <div class="q-text"><span class="q-num">11.</span> Define a material weakness in one sentence. Is it a statement about the plumbing or about the numbers?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="12" data-keys="sarbanes;404" data-threshold="2">
+    <div class="q-text"><span class="q-num">12.</span> What 2002 law made material-weakness disclosures routine, and which section requires the internal-control assessment?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="13" data-keys="process;numbers;trust;asset" data-threshold="3">
+    <div class="q-text"><span class="q-num">13.</span> Describe the two-by-two the episode used to explain why Nvidia&#x27;s weakness hit the stock so hard.</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="14" data-keys="capability;cost;adoption" data-threshold="3">
+    <div class="q-text"><span class="q-num">14.</span> Name the three layers of AI value in the episode&#x27;s framework, and which one is the bottleneck.</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="15" data-keys="multiple;spread;concentrat;fall" data-threshold="3">
+    <div class="q-text"><span class="q-num">15.</span> What is multiple arbitrage in a roll-up, and what is the late-innings signature?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="16" data-keys="cach;60;enterprise;volume" data-threshold="2">
+    <div class="q-text"><span class="q-num">16.</span> Why did the episode call Astra&#x27;s cached-input price cut a deliberate subsidy?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <h2>Section C — Connections (cross-article and cross-temporal)</h2>
+  <div class="q" data-id="17" data-keys="governance;politic;accounting" data-threshold="3">
+    <div class="q-text"><span class="q-num">17.</span> Trace the Nvidia arc across Friday, Saturday and Sunday&#x27;s readings. What are the three stages?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="18" data-keys="float;moat;growth" data-threshold="2">
+    <div class="q-text"><span class="q-num">18.</span> Contrast Buffett&#x27;s patience with Moynihan&#x27;s caution. Why did one compound and the other not?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="19" data-keys="administrat;back office;cognizant;broker" data-threshold="2">
+    <div class="q-text"><span class="q-num">19.</span> What is the episode&#x27;s synthesis about where AI money is being made right now in healthcare? Give supporting examples.</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="20" data-keys="adoption;access;value" data-threshold="2">
+    <div class="q-text"><span class="q-num">20.</span> How does the Barzilay mammography model connect to McKinsey&#x27;s &#x27;AI is everywhere, but value creation is not&#x27;?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="21" data-keys="coins;licens;export;biotech" data-threshold="2">
+    <div class="q-text"><span class="q-num">21.</span> How does today&#x27;s Congress-and-China story connect to Friday&#x27;s reading on the COINS Act?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <h2>Section D — Action items (what to watch)</h2>
+  <div class="q" data-id="22" data-keys="end customer;know" data-threshold="1">
+    <div class="q-text"><span class="q-num">22.</span> What one question should you add to any AI-infrastructure diligence checklist after the Nvidia filing delay?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="23" data-keys="agentic factory;dividend;cognizant;barzilay" data-threshold="3">
+    <div class="q-text"><span class="q-num">23.</span> For the December 10 conversations, which two named frameworks should you have ready, and with which healthcare examples?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="24" data-keys="revenue;customer;restat" data-threshold="2">
+    <div class="q-text"><span class="q-num">24.</span> What Nvidia-specific signal should you watch for, and why does it matter?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="q" data-id="25" data-keys="jobs;rate;2027" data-threshold="2">
+    <div class="q-text"><span class="q-num">25.</span> What one-paragraph view are you asked to write today?</div>
+    <textarea placeholder="Your answer" rows="3"></textarea>
+    <div class="feedback"></div>
+  </div>
+  <div class="score-panel" id="scorePanel">
+    <div>Score</div>
+    <div class="score-big"><span id="scoreCorrect">0</span> / 25 correct · <span id="scorePartial">0</span> partial</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="bucket" id="scoreBucket"></div>
+  </div>
+
+  <div class="actions">
+    <button id="gradeBtn">Grade my quiz</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <span class="score-detail" id="progressText" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="scoring-guide">
+    <h3>Self-scoring buckets</h3>
+    <ul>
+      <li><strong>19–25 correct:</strong> You internalized the material. You could brief a partner Monday morning.</li>
+      <li><strong>14–18 correct:</strong> Solid recall but the cross-article connections need another pass.</li>
+      <li><strong>9–13 correct:</strong> Skim the script transcript before re-listening — frameworks need a second pass.</li>
+      <li><strong>Below 9:</strong> Re-listen at 0.9x with the script open. Quiz again Tuesday.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Full answers keyed by question id
+const ANSWERS = {
+  1: "Nvidia fell 7.8%; the Nasdaq fell 2.4%.",
+  2: "Material weaknesses in internal controls over financial reporting.",
+  3: "Payrolls fell 6,000; the workforce has shrunk by over a million in a year.",
+  4: "Nearly 17 years. Stock up about 7% over five years versus peers up close to 100%.",
+  5: "$1.3 trillion.",
+  6: "$200 billion; usually 1.5%–3.5% of the ticket.",
+  7: "About 2.5 million policies under management; bought by Cognizant to run servicing with AI agents.",
+  8: "Within three points on the Artificial Analysis index at roughly 15% of the cost per task.",
+  9: "About an hour to find, a working exploit two hours later, under $200 of tokens.",
+  10: "439 acquisitions, down 19%; the top 10% of buyers did 55% (up from 46% in 2021).",
+  11: "An auditor's finding that the company's process for producing accurate numbers is broken badly enough that a real error could slip through. It is about the plumbing, not yet about the numbers.",
+  12: "Sarbanes-Oxley (post-Enron/WorldCom); Section 404.",
+  13: "Axis one: is the weakness about process or about numbers? Axis two: is the story built on trust/forward growth or on hard assets? Nvidia sits in the worst quadrant — a valuation built on trust, with the weakness possibly linked to the China product-tracking problem.",
+  14: "Capability, cost, adoption. Adoption is the bottleneck (e.g., Barzilay's unused mammography model).",
+  15: "Buy small firms at single-digit EBITDA multiples, bolt onto a higher-multiple platform, keep the spread. Late innings: targets scarcer and pricier, so deal count falls while concentration rises.",
+  16: "Cached input was cut 60% versus 20% elsewhere; cached input is what high-volume apps re-send thousands of times, so the cut subsidises enterprise/back-office volume.",
+  17: "Governance (circular financing, Teter contradicting Huang), then politics (Senate grilling, Lutnick testifying in two weeks), then accounting (delayed filing, material weakness, too-big-to-fail framing).",
+  18: "Buffett's patience compounded because he had insurance float and moats; a bank without a growth engine just looks slow. Patience is only a virtue when the asset compounds on its own.",
+  19: "Administrative margin in services businesses, not the clinical algorithm. Examples: Cognizant/illumifin, brokerages buying with AI platforms as the reason, cybersecurity vendors paid to re-encrypt, cached-input pricing.",
+  20: "Both describe the adoption gap: excellent capability that fails to produce value without an access/workflow path.",
+  21: "Same bipartisan political energy: tighter export/investment rules for chips and restrictions on China-origin biotech licensing. China policy risk is a standing line item in both tech and life-sciences diligence.",
+  22: "Who is the end customer, and how does the company know?",
+  23: "QuantumBlack's agentic factory (pair with Cognizant/illumifin) and the banking review's AI disruption dividend (pair with Barzilay's unused mammography model).",
+  24: "The revised filing date and any restatement language — whether the weakness touches revenue recognition or customer identification versus a documentation gap.",
+  25: "A view on the November jobs print (payrolls −6,000, workforce down over a million) and what it means for rate cuts in Q1 2027."
+};
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/[,$%]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function matchKeys(userInput, keys) {
+  const norm = normalize(userInput);
+  if (!norm) return 0;
+  let hits = 0;
+  for (const k of keys) {
+    const needle = normalize(k);
+    if (!needle) continue;
+    if (norm.includes(needle)) hits++;
+  }
+  return hits;
+}
+
+function gradeOne(qEl) {
+  const ta = qEl.querySelector("textarea");
+  const fb = qEl.querySelector(".feedback");
+  const id = qEl.dataset.id;
+  const keys = (qEl.dataset.keys || "").split(";").filter(Boolean);
+  const threshold = parseInt(qEl.dataset.threshold || "1", 10);
+  const hits = matchKeys(ta.value, keys);
+  const totalKeys = keys.length;
+  const fullAnswer = ANSWERS[id] || "";
+
+  let verdictClass = "missed";
+  let verdictText = "Missed";
+  let scoreCategory = "missed";
+
+  if (ta.value.trim().length === 0) {
+    verdictClass = "missed";
+    verdictText = "No answer";
+    scoreCategory = "missed";
+  } else if (hits >= threshold) {
+    verdictClass = "correct";
+    verdictText = `Correct (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "correct";
+  } else if (hits > 0) {
+    verdictClass = "partial";
+    verdictText = `Partial (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "partial";
+  }
+
+  fb.className = "feedback show " + verdictClass;
+  fb.innerHTML = `
+    <div class="verdict">${verdictText}</div>
+    <div class="answer"><strong>Full answer:</strong> ${fullAnswer}</div>
+    <div class="key-terms">Key terms looked for: ${keys.join(", ")}</div>
+  `;
+
+  return scoreCategory;
+}
+
+function grade() {
+  const qs = document.querySelectorAll(".q");
+  let correct = 0;
+  let partial = 0;
+  let missed = 0;
+  qs.forEach((q) => {
+    const cat = gradeOne(q);
+    if (cat === "correct") correct++;
+    else if (cat === "partial") partial++;
+    else missed++;
+  });
+  const total = qs.length;
+
+  const panel = document.getElementById("scorePanel");
+  panel.classList.add("show");
+  document.getElementById("scoreCorrect").textContent = correct;
+  document.getElementById("scorePartial").textContent = partial;
+  document.getElementById("scoreDetail").textContent =
+    `${correct} correct · ${partial} partial · ${missed} missed out of ${total}`;
+
+  let bucketText = "";
+  if (correct >= 19) {
+    bucketText = "Bucket: 19–25 — You internalized the material. You could brief a partner Monday morning.";
+  } else if (correct >= 14) {
+    bucketText = "Bucket: 14–18 — Solid recall; re-listen to the cross-article connections (Section C).";
+  } else if (correct >= 8) {
+    bucketText = "Bucket: 8–12 — Skim the script; frameworks need another pass.";
+  } else {
+    bucketText = "Bucket: Below 8 — Re-listen at 0.9x with the script open. Quiz again Tuesday.";
+  }
+  document.getElementById("scoreBucket").textContent = bucketText;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reset() {
+  document.querySelectorAll(".q").forEach((q) => {
+    q.querySelector("textarea").value = "";
+    const fb = q.querySelector(".feedback");
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const panel = document.getElementById("scorePanel");
+  panel.classList.remove("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+// Live progress
+const progress = document.getElementById("progressText");
+function updateProgress() {
+  const tas = document.querySelectorAll("textarea");
+  let filled = 0;
+  tas.forEach((t) => { if (t.value.trim()) filled++; });
+  progress.textContent = `${filled} / ${tas.length} answered`;
+}
+document.querySelectorAll("textarea").forEach((t) => {
+  t.addEventListener("input", updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>
