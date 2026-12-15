@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Reading Quiz — December 15, 2026</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .75rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2rem 0 .75rem;
+    padding: .5rem .75rem;
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: .9rem;
+  }
+  .q-num {
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: .4rem;
+  }
+  .q-text { font-size: .98rem; }
+  textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .6rem .75rem;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: .75rem;
+    resize: vertical;
+    min-height: 60px;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .feedback {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .feedback.partial { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .feedback.missed { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.35); }
+  .feedback .verdict { font-weight: 600; margin-bottom: .35rem; }
+  .feedback.correct .verdict { color: var(--green); }
+  .feedback.partial .verdict { color: var(--amber); }
+  .feedback.missed .verdict { color: var(--red); }
+  .feedback .key-terms { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .feedback .answer { margin-top: .35rem; color: var(--text); }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 85%, rgba(15,18,22,0));
+    padding: 1rem 0 .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .score-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-detail { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .bucket { margin-top: .75rem; font-size: .92rem; }
+  .scoring-guide {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--panel-2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .scoring-guide h3 { margin-top: 0; font-size: 1rem; }
+  .scoring-guide ul { margin: .5rem 0; padding-left: 1.4rem; }
+  .scoring-guide li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-style: italic; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Reading Comprehension Quiz</h1>
+    <div class="sub">Tuesday, December 15, 2026 — Episode Daily_Reading_2026-12-15.mp3</div>
+    <div class="meta">
+      <span>24 questions</span>
+      <span>4 sections</span>
+      <span>Suggested time: 10–12 min</span>
+    </div>
+  </header>
+
+  <p style="color: var(--muted); font-size: .92rem;">
+    Type what you remember. Click <strong>Grade</strong> when done. Feedback is keyword-based:
+    <span style="color: var(--green);">green</span> = hit the key terms,
+    <span style="color: var(--amber);">amber</span> = partial,
+    <span style="color: var(--red);">red</span> = missed. You'll see the full answer either way.
+  </p>
+
+  <h2>Section A — Recall (numbers and facts)</h2>
+
+  <div class="q" data-id="1" data-keys="17;20" data-threshold="2">
+    <div class="q-text"><span class="q-num">1.</span> What is the new US tariff on eligible Indian goods, and what do Vietnam and China face?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="2" data-keys="11.2;10.1" data-threshold="2">
+    <div class="q-text"><span class="q-num">2.</span> What did AstraZeneca agree to pay for Rhythm Pharmaceuticals, and how much was upfront cash?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="3" data-keys="9;milvexian;librexia" data-threshold="2">
+    <div class="q-text"><span class="q-num">3.</span> How much did Bristol Myers Squibb fall, on which drug and trial?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="4" data-keys="16;9.4" data-threshold="2">
+    <div class="q-text"><span class="q-num">4.</span> KFC&#x27;s US share of quick-service chicken: what was it in 2021 and in 2024?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="5" data-keys="99;65" data-threshold="2">
+    <div class="q-text"><span class="q-num">5.</span> What share of KFC restaurants are franchisee-operated, and roughly what is an average US KFC worth to Yum per year?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="6" data-keys="1081;199784;lean" data-threshold="2">
+    <div class="q-text"><span class="q-num">6.</span> What were the verification statistics for OpenAI&#x27;s extended Riemann hypothesis proof?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="7" data-keys="67.3;65.8;8" data-threshold="2">
+    <div class="q-text"><span class="q-num">7.</span> GPT-6.3 Astra vs Claude Fable 5.2 on Terminal-Bench 4.1, and the token pricing?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="8" data-keys="0.33;2.9" data-threshold="2">
+    <div class="q-text"><span class="q-num">8.</span> Median vs average energy per ChatGPT query?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section B — Frameworks and mechanisms</h2>
+
+  <div class="q" data-id="9" data-keys="relative;differential;buyer" data-threshold="1">
+    <div class="q-text"><span class="q-num">9.</span> Why does a three-point tariff gap matter more than the headline tariff level?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="10" data-keys="milestone;disagree;odds" data-threshold="1">
+    <div class="q-text"><span class="q-num">10.</span> What is a contingent value right and why do deal parties use one?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="11" data-keys="probability;present value;development cost" data-threshold="2">
+    <div class="q-text"><span class="q-num">11.</span> Give the napkin formula for the value of a pipeline asset.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="12" data-keys="collateral;0.67;0.5" data-threshold="2">
+    <div class="q-text"><span class="q-num">12.</span> Explain the collateral channel in the SF Fed leverage paper, and its numbers.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="13" data-keys="outliers;skew;risk premia" data-threshold="1">
+    <div class="q-text"><span class="q-num">13.</span> What does forecast skewness add beyond consensus and disagreement?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="14" data-keys="calibration;9.8;9.2" data-threshold="2">
+    <div class="q-text"><span class="q-num">14.</span> Distinguish discrimination from calibration, and which StratifAI reported.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="15" data-keys="specification;statements;prose" data-threshold="2">
+    <div class="q-text"><span class="q-num">15.</span> What does Lean verification prove, and what does it not?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section C — Cross-temporal connections</h2>
+
+  <div class="q" data-id="16" data-keys="title;ownership;licence" data-threshold="2">
+    <div class="q-text"><span class="q-num">16.</span> How does Nvidia&#x27;s title pledge extend Monday&#x27;s export-control thread?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="17" data-keys="1m;8gb;hipaa" data-threshold="2">
+    <div class="q-text"><span class="q-num">17.</span> What did today add to Monday&#x27;s Qwen four story, and what is the healthcare angle?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="18" data-keys="90;caching;wharton" data-threshold="2">
+    <div class="q-text"><span class="q-num">18.</span> Trace the cost-of-agents thread from Friday to today.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="19" data-keys="hazard ratio;median;sample" data-threshold="2">
+    <div class="q-text"><span class="q-num">19.</span> Name three healthcare examples of the missing-number thread from today.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="20" data-keys="january;delay;risk ratings" data-threshold="2">
+    <div class="q-text"><span class="q-num">20.</span> How does Anthropic&#x27;s risk update connect to the earlier cryptography story?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section D — Action items and judgment</h2>
+
+  <div class="q" data-id="21" data-keys="atrial fibrillation;safety" data-threshold="1">
+    <div class="q-text"><span class="q-num">21.</span> Give the strongest argument against reading milvexian as destroyed option value.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="22" data-keys="unit;margin;capital" data-threshold="2">
+    <div class="q-text"><span class="q-num">22.</span> What is the KFC question to ask of any asset-light healthcare platform?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="23" data-keys="closed-book;one topic;17" data-threshold="2">
+    <div class="q-text"><span class="q-num">23.</span> What should you do about the exam on the nineteenth, and why?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="24" data-keys="last hike;synchronised" data-threshold="1">
+    <div class="q-text"><span class="q-num">24.</span> What is the one phrase to listen for from the ECB on Thursday, and why?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="actions">
+    <button id="gradeBtn">Grade my quiz</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <span class="score-detail" id="progressText" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="scoring-guide">
+    <h3>Self-scoring buckets</h3>
+    <ul>
+      <li><strong>19–24 correct:</strong> You internalized the material. You could brief a partner Monday morning.</li>
+      <li><strong>14–18 correct:</strong> Solid recall but the cross-article connections need another pass.</li>
+      <li><strong>9–13 correct:</strong> Skim the script transcript before re-listening — frameworks need a second pass.</li>
+      <li><strong>Below 9:</strong> Re-listen at 0.9x with the script open. Quiz again Tuesday.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Full answers keyed by question id
+const ANSWERS = {
+  "1": "India: <strong>17%</strong>. Bangladesh and Indonesia: 18%. Vietnam and China: <strong>20%</strong>. Relief covers over $40bn of annual exports; target is $500bn of bilateral trade by 2030.",
+  "2": "Up to <strong>$11.2bn</strong>, with <strong>$10.1bn</strong> cash upfront. The roughly $1.1bn gap is milestones, not broken out. FT had reported $124/share cash plus a $10 CVR against a $125.67 Friday close.",
+  "3": "More than <strong>9%</strong> in a day after <strong>milvexian</strong> (FXIa inhibitor, partnered with J&amp;J) missed its primary endpoint in <strong>LIBREXIA Stroke</strong>: a numerical reduction, no established superiority, no extra major bleeding. Second setback after the ACS trial stopped for futility.",
+  "4": "<strong>16%</strong> (#2) in 2021 to <strong>9.4%</strong> (#4) by 2024, per Barclays. US system sales fell 6%, the only market that fell.",
+  "5": "<strong>99%</strong> franchised on twenty-year agreements. At a roughly 5% royalty, an average US unit is worth about <strong>$65,000</strong> a year to Yum; the whole US business is under 5% of operating profit.",
+  "6": "<strong>1,081 Lean modules</strong>, <strong>199,784 lines</strong>, all passing, checked by MIT's Andrew Sutherland on a 192-core machine, replicated by Waterloo's Michael Rubinstein on Lean's three standard axioms.",
+  "7": "<strong>67.3%</strong> vs <strong>65.8%</strong>, pricing unchanged at <strong>$8/$40</strong> per million tokens (Superintelligence). AlphaSignal printed no scores and claimed one-tenth of Fable's cost per task.",
+  "8": "Median <strong>0.33 Wh</strong>, average <strong>2.9 Wh</strong> - mean almost 9x the median, so a few heavy jobs drive the bill.",
+  "9": "Tariffs work on <strong>relative</strong> levels. A buyer choosing between India at 17% and Vietnam at 20% shifts volume for the three-point <strong>differential</strong>. Relevant to China-plus-one pharma sourcing.",
+  "10": "A security that pays only if a specified future event happens, usually an approval or sales <strong>milestone</strong>. It bridges buyers and sellers who <strong>disagree</strong> about the <strong>odds</strong>. In Rhythm, roughly $10.1bn for certainty and $1.1bn for hope.",
+  "11": "<strong>Probability</strong> of success x <strong>present value</strong> of peak-sales cash flows, minus remaining <strong>development cost</strong>. BMS's 9% drop was option value lost; milvexian sold nothing.",
+  "12": "Equity is <strong>collateral</strong> for firms' working capital, so a brokerage margin rule quietly sets how much firms can borrow for payroll. Optimal margin limit <strong>0.67</strong> vs Reg T's <strong>0.5</strong>, worth 0.42% consumption-equivalent welfare.",
+  "13": "Consensus is the mean, disagreement the spread. Skewness is whether the <strong>outliers</strong> sit on the optimistic or pessimistic side. The SF Fed paper finds higher skewness predicts lower short rates and bond <strong>risk premia</strong>.",
+  "14": "Discrimination: does the model rank patients correctly. <strong>Calibration</strong>: are predicted percentages right. StratifAI reported predicted 10-year risk <strong>9.8%</strong> vs observed <strong>9.2%</strong> - calibration, which is what licenses withholding treatment. No N or comparator given.",
+  "15": "It proves the Lean <strong>statements</strong> follow from the axioms. It does not prove the statements say what the English <strong>prose</strong> claims. Policy: verify the <strong>specification</strong>, not just the output.",
+  "16": "Monday: capability ships as a file; Lutnick testifies Thursday. Today Nvidia moves enforcement from <strong>licence</strong> to <strong>ownership</strong> by keeping legal <strong>title</strong> to installed systems (Gartner: $5-7bn quarterly revenue potentially shifting). Hardware tightening as software escapes.",
+  "17": "Native <strong>1M</strong>-token context, Apache 2.0, AA index 25 (one point behind 1.05T-parameter Mistral Large 4), fine-tunable in <strong>8GB</strong> VRAM. Healthcare angle: on-machine inference is the cheapest answer to a <strong>HIPAA</strong> objection.",
+  "18": "Friday a16z: token prices down almost <strong>90%</strong>, mostly <strong>caching</strong>. Sunday McKinsey: are agents worth it, no figures. Today the <strong>Wharton</strong>-Accenture cost framework (no dollar-per-agent in the email) and GPT-6.3's cost-per-task claim at flat prices. Profit evidence still missing.",
+  "19": "Milvexian: no event rates or <strong>hazard ratio</strong>. Iberdomide: PFS win headlined, no <strong>median</strong>. Caris breast test: no <strong>sample</strong> size or score range. Fourth day running.",
+  "20": "Earlier in the month the labs flagged cryptography weaknesses and pulled migrations forward. Today Anthropic raised its own <strong>risk ratings</strong> and <strong>delayed</strong> next-model pretraining to <strong>January</strong>. Skeptic's read: a self-announced delay is also a regulatory signal.",
+  "21": "A safe drug with a numerical benefit is not dead: the <strong>atrial fibrillation</strong> trial is still running and the clean <strong>safety</strong> profile has value. Falsifier: a positive AF readout. And the market moved 9% on a phrase with no published numbers.",
+  "22": "What is the <strong>unit</strong>-level operating <strong>margin</strong> underneath, and who funds the next <strong>capital</strong> cycle? Mirrors PPM roll-ups and independent physician affiliations: who decides vs who pays.",
+  "23": "Do one <strong>closed-book</strong> problem set before opening notes or AI; fix <strong>one topic</strong>, not three. Penn result: +48% on practice with a chatbot, <strong>-17%</strong> on the closed-book exam.",
+  "24": "Whether this is the <strong>last hike</strong>. A dovish signal would falsify the <strong>synchronised</strong> tightening frame; otherwise long-duration healthcare assets face higher discount rates on both sides of the Atlantic."
+};
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/[,$%]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function matchKeys(userInput, keys) {
+  const norm = normalize(userInput);
+  if (!norm) return 0;
+  let hits = 0;
+  for (const k of keys) {
+    const needle = normalize(k);
+    if (!needle) continue;
+    if (norm.includes(needle)) hits++;
+  }
+  return hits;
+}
+
+function gradeOne(qEl) {
+  const ta = qEl.querySelector("textarea");
+  const fb = qEl.querySelector(".feedback");
+  const id = qEl.dataset.id;
+  const keys = (qEl.dataset.keys || "").split(";").filter(Boolean);
+  const threshold = parseInt(qEl.dataset.threshold || "1", 10);
+  const hits = matchKeys(ta.value, keys);
+  const totalKeys = keys.length;
+  const fullAnswer = ANSWERS[id] || "";
+
+  let verdictClass = "missed";
+  let verdictText = "Missed";
+  let scoreCategory = "missed";
+
+  if (ta.value.trim().length === 0) {
+    verdictClass = "missed";
+    verdictText = "No answer";
+    scoreCategory = "missed";
+  } else if (hits >= threshold) {
+    verdictClass = "correct";
+    verdictText = `Correct (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "correct";
+  } else if (hits > 0) {
+    verdictClass = "partial";
+    verdictText = `Partial (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "partial";
+  }
+
+  fb.className = "feedback show " + verdictClass;
+  fb.innerHTML = `
+    <div class="verdict">${verdictText}</div>
+    <div class="answer"><strong>Full answer:</strong> ${fullAnswer}</div>
+    <div class="key-terms">Key terms looked for: ${keys.join(", ")}</div>
+  `;
+
+  return scoreCategory;
+}
+
+function grade() {
+  const qs = document.querySelectorAll(".q");
+  let correct = 0;
+  let partial = 0;
+  let missed = 0;
+  qs.forEach((q) => {
+    const cat = gradeOne(q);
+    if (cat === "correct") correct++;
+    else if (cat === "partial") partial++;
+    else missed++;
+  });
+  const total = qs.length;
+
+  const panel = document.getElementById("scorePanel");
+  panel.classList.add("show");
+  document.getElementById("scoreCorrect").textContent = correct;
+  document.getElementById("scorePartial").textContent = partial;
+  document.getElementById("scoreDetail").textContent =
+    `${correct} correct · ${partial} partial · ${missed} missed out of ${total}`;
+
+  let bucketText = "";
+  if (correct >= 19) {
+    bucketText = "Bucket: 19–24 — You internalized the material. You could brief a partner Monday morning.";
+  } else if (correct >= 14) {
+    bucketText = "Bucket: 14–18 — Solid recall; re-listen to the cross-article connections (Section C).";
+  } else if (correct >= 9) {
+    bucketText = "Bucket: 9–13 — Skim the script; frameworks need another pass.";
+  } else {
+    bucketText = "Bucket: Below 9 — Re-listen at 0.9x with the script open. Quiz again Tuesday.";
+  }
+  document.getElementById("scoreBucket").textContent = bucketText;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reset() {
+  document.querySelectorAll(".q").forEach((q) => {
+    q.querySelector("textarea").value = "";
+    const fb = q.querySelector(".feedback");
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const panel = document.getElementById("scorePanel");
+  panel.classList.remove("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+// Live progress
+const progress = document.getElementById("progressText");
+function updateProgress() {
+  const tas = document.querySelectorAll("textarea");
+  let filled = 0;
+  tas.forEach((t) => { if (t.value.trim()) filled++; });
+  progress.textContent = `${filled} / ${tas.length} answered`;
+}
+document.querySelectorAll("textarea").forEach((t) => {
+  t.addEventListener("input", updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>
