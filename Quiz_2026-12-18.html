@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Reading Quiz — December 18, 2026</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .75rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2rem 0 .75rem;
+    padding: .5rem .75rem;
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: .9rem;
+  }
+  .q-num {
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: .4rem;
+  }
+  .q-text { font-size: .98rem; }
+  textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .6rem .75rem;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: .75rem;
+    resize: vertical;
+    min-height: 60px;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .feedback {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .feedback.partial { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .feedback.missed { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.35); }
+  .feedback .verdict { font-weight: 600; margin-bottom: .35rem; }
+  .feedback.correct .verdict { color: var(--green); }
+  .feedback.partial .verdict { color: var(--amber); }
+  .feedback.missed .verdict { color: var(--red); }
+  .feedback .key-terms { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .feedback .answer { margin-top: .35rem; color: var(--text); }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 85%, rgba(15,18,22,0));
+    padding: 1rem 0 .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .score-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-detail { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .bucket { margin-top: .75rem; font-size: .92rem; }
+  .scoring-guide {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--panel-2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .scoring-guide h3 { margin-top: 0; font-size: 1rem; }
+  .scoring-guide ul { margin: .5rem 0; padding-left: 1.4rem; }
+  .scoring-guide li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-style: italic; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Reading Comprehension Quiz</h1>
+    <div class="sub">Friday, December 18, 2026 — Episode Daily_Reading_2026-12-18.mp3</div>
+    <div class="meta">
+      <span>25 questions</span>
+      <span>4 sections</span>
+      <span>Suggested time: 10–12 min</span>
+    </div>
+  </header>
+
+  <p style="color: var(--muted); font-size: .92rem;">
+    Type what you remember. Click <strong>Grade</strong> when done. Feedback is keyword-based:
+    <span style="color: var(--green);">green</span> = hit the key terms,
+    <span style="color: var(--amber);">amber</span> = partial,
+    <span style="color: var(--red);">red</span> = missed. You'll see the full answer either way.
+  </p>
+
+    <h2>Section A — Recall (numbers and facts)</h2>
+
+  <div class="q" data-id="1" data-keys="seven;november;intrusion;ransom;hospitals" data-threshold="3">
+    <div class="q-text"><span class="q-num">1.</span> How large was November's rise in cyber-attacks according to The Economist, and what did the NYT find AI doing for hacking groups?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="2" data-keys="std;tb;in-kind;manufacturers;gross-to-net" data-threshold="3">
+    <div class="q-text"><span class="q-num">2.</span> What did HRSA change in 340B, and which way does the money move?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="3" data-keys="tempus;ibex;prostate;payer;reimbursement" data-threshold="3">
+    <div class="q-text"><span class="q-num">3.</span> What did NICE recommend, from which companies, and why does it matter for health-AI VC?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="4" data-keys="clement;1.4;tslp;il-33;phase i" data-threshold="3">
+    <div class="q-text"><span class="q-num">4.</span> Give the GSK deal: counterparty, asset, targets, stage and headline value.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="5" data-keys="285;series a;copd;ra capital;forbion" data-threshold="3">
+    <div class="q-text"><span class="q-num">5.</span> How big was Airfield Bio's round, what for, and who co-led?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="6" data-keys="27;alixorexton;hypersomnia;takeda;lilly" data-threshold="3">
+    <div class="q-text"><span class="q-num">6.</span> What moved Alkermes stock, by how much, and who are the other two orexin players?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="7" data-keys="14.6;16.4;52;phase ii;tl1a" data-threshold="3">
+    <div class="q-text"><span class="q-num">7.</span> What did Merck's tulisokibart show in Phase III UC, and why does it matter beyond Merck?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="8" data-keys="intismeran;keytruda;bladder;210" data-threshold="3">
+    <div class="q-text"><span class="q-num">8.</span> Describe the Merck–Moderna vaccine result.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="9" data-keys="157;bms;gilead;nvidia;phase 2" data-threshold="3">
+    <div class="q-text"><span class="q-num">9.</span> How much did Terray raise, who is involved, and what is the falsification test for the AI-discovery moat?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="10" data-keys="67.3;65.8;39;30.6;9.9" data-threshold="3">
+    <div class="q-text"><span class="q-num">10.</span> Name three numbers from the AI capability items: Astra vs Opus on Terminal-Bench, and Physical Intelligence's task duration and throughput.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="11" data-keys="2;790;1.3;1959" data-threshold="3">
+    <div class="q-text"><span class="q-num">11.</span> Give the EU's TikTok fine, the EPA's claimed benefit, and the Cuba trade figure.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section B — Frameworks and mechanisms</h2>
+
+  <div class="q" data-id="12" data-keys="discount;bill;spread;manufacturer" data-threshold="3">
+    <div class="q-text"><span class="q-num">12.</span> Explain the 340B mechanism in two sentences.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="13" data-keys="loan-to-value;collateral;top-up;housing" data-threshold="3">
+    <div class="q-text"><span class="q-num">13.</span> Why is a gold loan procyclical, and what 2008 mechanism does it echo?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="14" data-keys="path;discount rate;duration;cash flows;growth" data-threshold="3">
+    <div class="q-text"><span class="q-num">14.</span> Using Siegel's point, why does a concentrated AI-led index fall hardest if the expected rate path rises?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="15" data-keys="first;versioning;subscription;medicare;group" data-threshold="3">
+    <div class="q-text"><span class="q-num">15.</span> Name the three degrees of price discrimination and map Novo's obesity pricing onto them.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="16" data-keys="transaction costs;coordination;verification;judgment;data" data-threshold="3">
+    <div class="q-text"><span class="q-num">16.</span> What was Coase's 1937 answer to why firms exist, and how does the episode amend the Economist's AI version?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="17" data-keys="concentrated;workflow;sensitive data;revenue" data-threshold="3">
+    <div class="q-text"><span class="q-num">17.</span> Give the two-axis framework for cyber exposure in a healthcare deal.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="18" data-keys="label;breadth;addressable;dose" data-threshold="3">
+    <div class="q-text"><span class="q-num">18.</span> Why did Alkermes reprice, and what is the risk in that narrative?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section C — Cross-temporal connections</h2>
+
+  <div class="q" data-id="19" data-keys="up to;upfront;ceiling;milestones;risk-adjusted" data-threshold="3">
+    <div class="q-text"><span class="q-num">19.</span> Apply yesterday's biobucks lesson to the GSK deal.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="20" data-keys="price floors;samsung;taiwan;truce;january" data-threshold="3">
+    <div class="q-text"><span class="q-num">20.</span> Connect the 1986 US–Japan semiconductor agreement to this week's Lutnick testimony.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="21" data-keys="50;274;300;lightning;resale" data-threshold="4">
+    <div class="q-text"><span class="q-num">21.</span> Build the GLP-1 price stack and link it to Wednesday's Disney and Hermès stories.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="22" data-keys="settlement;litigation;injunction;enforcement" data-threshold="3">
+    <div class="q-text"><span class="q-num">22.</span> How does this week's regulatory pattern (Google/FTC, TikTok, four states) shape AI vendor risk for clients?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section D — Action items and judgment</h2>
+
+  <div class="q" data-id="23" data-keys="buyer;asset;stage;upfront;comp" data-threshold="3">
+    <div class="q-text"><span class="q-num">23.</span> What table should you build from FirstWord's pharma M&amp;A report card, and why?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="24" data-keys="penetration;recovery;insurance;agents" data-threshold="3">
+    <div class="q-text"><span class="q-num">24.</span> List the four cyber diligence questions.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="25" data-keys="payer;pay;clearinghouse;2024" data-threshold="3">
+    <div class="q-text"><span class="q-num">25.</span> What single question pressure-tests any health-AI pitch after the NICE decision, and what does the Change Healthcare episode teach about concentration?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="actions">
+    <button id="gradeBtn">Grade my quiz</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <span class="score-detail" id="progressText" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="scoring-guide">
+    <h3>Self-scoring buckets</h3>
+    <ul>
+      <li><strong>19–24 correct:</strong> You internalized the material. You could brief a partner Monday morning.</li>
+      <li><strong>14–18 correct:</strong> Solid recall but the cross-article connections need another pass.</li>
+      <li><strong>9–13 correct:</strong> Skim the script transcript before re-listening — frameworks need a second pass.</li>
+      <li><strong>Below 9:</strong> Re-listen at 0.9x with the script open. Quiz again Friday.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Full answers keyed by question id
+const ANSWERS = {
+  "1": "Roughly <strong>seven</strong> times last <strong>November</strong>'s level, with the wave said to be only beginning. The NYT interviewed 21 groups: AI writes <strong>intrusion</strong> code, sifts stolen data in bulk and drafts the <strong>ransom</strong> note. <strong>Hospitals</strong>, charities and schools are named targets.",
+  "2": "HRSA ends 340B eligibility for <strong>STD</strong> and <strong>TB</strong> clinics that qualify only through <strong>in-kind</strong> products or services. Narrowing covered entities moves the discount spread from providers back to <strong>manufacturers</strong>, easing <strong>gross-to-net</strong> erosion. Small slice of volume; watch hospital categories next.",
+  "3": "NICE recommended AI tools from <strong>Tempus</strong> and <strong>Ibex</strong> to spot <strong>prostate</strong> cancer in biopsies for NHS use. A national HTA body granting a <strong>reimbursement</strong> pathway shows health-AI revenue can clear a <strong>payer</strong> bar rather than stall in pilots.",
+  "4": "GSK pays up to <strong>$1.4bn</strong> to <strong>Clement</strong> Therapeutics for CMT-133, a <strong>Phase I</strong> respiratory bispecific hitting <strong>TSLP</strong> and <strong>IL-33</strong>. \"Up to\" makes it a ceiling, not a price.",
+  "5": "<strong>$285m</strong> <strong>Series A</strong> for a <strong>COPD</strong> bispecific, co-led by <strong>RA Capital</strong> and <strong>Forbion</strong>, with Jeito, Norwest, Abingworth and J&amp;J.",
+  "6": "Up <strong>27%</strong> on Phase II data for <strong>alixorexton</strong> in idiopathic <strong>hypersomnia</strong>, its third sleep disorder. The other two: <strong>Takeda</strong> (approved in August) and <strong>Lilly</strong> (the $6.3bn Centessa asset).",
+  "7": "Only a <strong>14.6–16.4%</strong> placebo-adjusted remission rate at <strong>52</strong> weeks, well below <strong>Phase II</strong>. As the lead anti-<strong>TL1A</strong> asset, it marks down the whole class.",
+  "8": "<strong>Intismeran</strong> autogene plus <strong>Keytruda</strong> beat placebo plus Keytruda in a <strong>210</strong>-patient Phase I/II in <strong>bladder</strong> cancer; expanding into more tumour types.",
+  "9": "<strong>$157m</strong>, with <strong>BMS</strong>, <strong>Gilead</strong> and <strong>NVIDIA</strong> among the parties; first AI-discovered drug to the clinic next year. Falsifier: if AI molecules fail in <strong>Phase 2</strong> at the usual rate (about two in three), AI sped up the cheap part only.",
+  "10": "GPT-6.3 Astra <strong>67.3%</strong> vs Claude Opus 5.5 <strong>65.8%</strong> (within noise). π₁ keeps a robot on task almost seven minutes, up from <strong>39</strong> seconds, and does <strong>30.6</strong> tasks an hour vs <strong>9.9</strong>.",
+  "11": "EU fined TikTok <strong>$2bn</strong> over addictive design. EPA claims <strong>$790bn</strong> net benefits from rolling back vehicle emissions standards. US exports to Cuba doubled to a record <strong>$1.3bn</strong> through October, making the US its biggest trading partner for the first time since <strong>1959</strong>.",
+  "12": "Qualifying providers buy outpatient drugs at a steep <strong>discount</strong>, then <strong>bill</strong> insurers at normal rates. The <strong>spread</strong> is the provider's margin, funded by the <strong>manufacturer</strong>, and a major source of gross-to-net erosion.",
+  "13": "Lenders advance a fraction (<strong>loan-to-value</strong>) of the gold's market value. Rising gold expands credit without income change; falling gold triggers <strong>top-up</strong> demands or sale of the <strong>collateral</strong>, contracting credit when households are stretched. Same mechanism as <strong>housing</strong> in 2008.",
+  "14": "Markets price the expected <strong>path</strong> of rates, not today's rate. Asset value = future <strong>cash flows</strong> over a <strong>discount rate</strong> built from that path. Assets with distant cash flows (long <strong>duration</strong>: <strong>growth</strong> stocks, long bonds) move most. An AI-heavy index is a long-duration bet.",
+  "15": "<strong>First</strong> degree: each buyer pays their max (rare). Second degree: <strong>versioning</strong>, buyers self-select a package, e.g. the Wegovy <strong>subscription</strong>. Third degree: different <strong>group</strong> prices, e.g. <strong>Medicare</strong> $50 Bridge vs $300 cash-pay Glemway.",
+  "16": "Markets have <strong>transaction costs</strong> (search, negotiation, enforcement), so activity moves inside firms until internal <strong>coordination</strong> costs more. AI cuts those costs, but creates a new one: <strong>verification</strong> (61,000 permission requests a day). The firm contracts to what it cannot buy: <strong>judgment</strong>, evaluation and proprietary <strong>data</strong>.",
+  "17": "Axis one: how <strong>concentrated</strong> is the target's role in others' <strong>workflow</strong> (clearinghouse, RCM vendor, e-prescribing). Axis two: how much <strong>sensitive data</strong> it holds per dollar of <strong>revenue</strong>. Healthcare scores high on both.",
+  "18": "<strong>Label breadth</strong>: one drug across three sleep disorders multiplies the <strong>addressable</strong> market. Such narratives unwind fast when a later indication needs a different <strong>dose</strong> or underperforms.",
+  "19": "\"<strong>Up to</strong> $1.4bn\" is a <strong>ceiling</strong> of upfront plus contingent <strong>milestones</strong>. Without the <strong>upfront</strong>, you cannot compute <strong>risk-adjusted</strong> NPV; Phase I milestones carry roughly a one-in-ten approval probability.",
+  "20": "1986 forced <strong>price floors</strong> on Japanese memory makers; Korea's <strong>Samsung</strong> and <strong>Taiwan</strong>'s foundries filled the gap. Export controls reshape supply chains more than stop them. Lutnick admitted trade-war fear constrained enforcement; the governing variable is the US–China <strong>truce</strong> expiring in <strong>January</strong>.",
+  "21": "<strong>$50</strong> (Medicare Bridge, lapses end-2027), <strong>$274</strong> (negotiated semaglutide), <strong>$300</strong> (Glemway DTC). A subscription is a <strong>Lightning</strong> Lane: segmentation by willingness to pay. Hermès's premium leaks through <strong>resale</strong>; Novo's can leak via compounders, telehealth resellers and generics.",
+  "22": "These are <strong>enforcement</strong> and <strong>litigation</strong>, not legislation: Google's reported $1bn FTC <strong>settlement</strong>, the EU's $2bn TikTok fine, four states seeking an <strong>injunction</strong> to pause frontier training. Near-term vendor risk is an injunction or settlement term, not a federal rule.",
+  "23": "Columns: <strong>buyer</strong>, <strong>asset</strong>, <strong>stage</strong>, <strong>upfront</strong>, headline total, performance since. About thirty named assets; a free <strong>comp</strong> set for biopharma diligence and interviews (bad year for Merck, good for Lilly).",
+  "24": "Last independent <strong>penetration</strong> test; <strong>recovery</strong> time if systems are encrypted; cyber <strong>insurance</strong> and its exclusions; whether AI <strong>agents</strong> have access to production systems.",
+  "25": "Who <strong>pays</strong>, and has any <strong>payer</strong> said yes? Change Healthcare (<strong>2024</strong>): one <strong>clearinghouse</strong> breach froze claims nationwide for weeks and cost UnitedHealth billions — concentration turns one breach into a system outage."
+};
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/[,$%]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function matchKeys(userInput, keys) {
+  const norm = normalize(userInput);
+  if (!norm) return 0;
+  let hits = 0;
+  for (const k of keys) {
+    const needle = normalize(k);
+    if (!needle) continue;
+    if (norm.includes(needle)) hits++;
+  }
+  return hits;
+}
+
+function gradeOne(qEl) {
+  const ta = qEl.querySelector("textarea");
+  const fb = qEl.querySelector(".feedback");
+  const id = qEl.dataset.id;
+  const keys = (qEl.dataset.keys || "").split(";").filter(Boolean);
+  const threshold = parseInt(qEl.dataset.threshold || "1", 10);
+  const hits = matchKeys(ta.value, keys);
+  const totalKeys = keys.length;
+  const fullAnswer = ANSWERS[id] || "";
+
+  let verdictClass = "missed";
+  let verdictText = "Missed";
+  let scoreCategory = "missed";
+
+  if (ta.value.trim().length === 0) {
+    verdictClass = "missed";
+    verdictText = "No answer";
+    scoreCategory = "missed";
+  } else if (hits >= threshold) {
+    verdictClass = "correct";
+    verdictText = `Correct (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "correct";
+  } else if (hits > 0) {
+    verdictClass = "partial";
+    verdictText = `Partial (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "partial";
+  }
+
+  fb.className = "feedback show " + verdictClass;
+  fb.innerHTML = `
+    <div class="verdict">${verdictText}</div>
+    <div class="answer"><strong>Full answer:</strong> ${fullAnswer}</div>
+    <div class="key-terms">Key terms looked for: ${keys.join(", ")}</div>
+  `;
+
+  return scoreCategory;
+}
+
+function grade() {
+  const qs = document.querySelectorAll(".q");
+  let correct = 0;
+  let partial = 0;
+  let missed = 0;
+  qs.forEach((q) => {
+    const cat = gradeOne(q);
+    if (cat === "correct") correct++;
+    else if (cat === "partial") partial++;
+    else missed++;
+  });
+  const total = qs.length;
+
+  const panel = document.getElementById("scorePanel");
+  panel.classList.add("show");
+  document.getElementById("scoreCorrect").textContent = correct;
+  document.getElementById("scorePartial").textContent = partial;
+  document.getElementById("scoreDetail").textContent =
+    `${correct} correct · ${partial} partial · ${missed} missed out of ${total}`;
+
+  let bucketText = "";
+  if (correct >= 19) {
+    bucketText = "Bucket: 19–24 — You internalized the material. You could brief a partner Monday morning.";
+  } else if (correct >= 14) {
+    bucketText = "Bucket: 14–18 — Solid recall; re-listen to the cross-article connections (Section C).";
+  } else if (correct >= 9) {
+    bucketText = "Bucket: 9–13 — Skim the script; frameworks need another pass.";
+  } else {
+    bucketText = "Bucket: Below 9 — Re-listen at 0.9x with the script open. Quiz again Friday.";
+  }
+  document.getElementById("scoreBucket").textContent = bucketText;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reset() {
+  document.querySelectorAll(".q").forEach((q) => {
+    q.querySelector("textarea").value = "";
+    const fb = q.querySelector(".feedback");
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const panel = document.getElementById("scorePanel");
+  panel.classList.remove("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+// Live progress
+const progress = document.getElementById("progressText");
+function updateProgress() {
+  const tas = document.querySelectorAll("textarea");
+  let filled = 0;
+  tas.forEach((t) => { if (t.value.trim()) filled++; });
+  progress.textContent = `${filled} / ${tas.length} answered`;
+}
+document.querySelectorAll("textarea").forEach((t) => {
+  t.addEventListener("input", updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>

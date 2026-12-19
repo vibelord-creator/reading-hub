@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Reading Quiz — December 17, 2026</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #161b22;
+    --panel-2: #1c232c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --border: #30363d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 6rem;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  .sub { color: var(--muted); font-size: .95rem; }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: .75rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2rem 0 .75rem;
+    padding: .5rem .75rem;
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .q {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: .9rem;
+  }
+  .q-num {
+    font-weight: 600;
+    color: var(--accent);
+    margin-right: .4rem;
+  }
+  .q-text { font-size: .98rem; }
+  textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .6rem .75rem;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: .75rem;
+    resize: vertical;
+    min-height: 60px;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .feedback {
+    margin-top: .75rem;
+    padding: .6rem .75rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: rgba(63, 185, 80, 0.12); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .feedback.partial { background: rgba(210, 153, 34, 0.12); border: 1px solid rgba(210, 153, 34, 0.35); }
+  .feedback.missed { background: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.35); }
+  .feedback .verdict { font-weight: 600; margin-bottom: .35rem; }
+  .feedback.correct .verdict { color: var(--green); }
+  .feedback.partial .verdict { color: var(--amber); }
+  .feedback.missed .verdict { color: var(--red); }
+  .feedback .key-terms { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .feedback .answer { margin-top: .35rem; color: var(--text); }
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--bg) 85%, rgba(15,18,22,0));
+    padding: 1rem 0 .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--accent);
+    color: #0d1117;
+    border: none;
+    padding: .7rem 1.2rem;
+    border-radius: 6px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.1); }
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .score-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .score-detail { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  .bucket { margin-top: .75rem; font-size: .92rem; }
+  .scoring-guide {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: var(--panel-2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .scoring-guide h3 { margin-top: 0; font-size: 1rem; }
+  .scoring-guide ul { margin: .5rem 0; padding-left: 1.4rem; }
+  .scoring-guide li { margin: .2rem 0; color: var(--muted); font-size: .88rem; }
+  .hint { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-style: italic; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Daily Reading Comprehension Quiz</h1>
+    <div class="sub">Thursday, December 17, 2026 — Episode Daily_Reading_2026-12-17.mp3</div>
+    <div class="meta">
+      <span>27 questions</span>
+      <span>4 sections</span>
+      <span>Suggested time: 10–12 min</span>
+    </div>
+  </header>
+
+  <p style="color: var(--muted); font-size: .92rem;">
+    Type what you remember. Click <strong>Grade</strong> when done. Feedback is keyword-based:
+    <span style="color: var(--green);">green</span> = hit the key terms,
+    <span style="color: var(--amber);">amber</span> = partial,
+    <span style="color: var(--red);">red</span> = missed. You'll see the full answer either way.
+  </p>
+
+  <h2>Section A — Recall (numbers and facts)</h2>
+
+  <div class="q" data-id="1" data-keys="20;mdd;madrs;placebo;safety" data-threshold="3">
+    <div class="q-text"><span class="q-num">1.</span> What moved Xenon&#x27;s stock, by how much, and what data was missing from the announcement?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="2" data-keys="350;450;september;psychosis;confusion" data-threshold="3">
+    <div class="q-text"><span class="q-num">2.</span> Why had Xenon&#x27;s trial paused enrollment, and at what point?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="3" data-keys="59;0.41;myeloma;comparator;1-4" data-threshold="3">
+    <div class="q-text"><span class="q-num">3.</span> What did Pfizer report for Elrexfio, in which patients, and what hazard ratio does it imply?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="4" data-keys="996;rosuvastatin;ldl;enlicitide;20" data-threshold="3">
+    <div class="q-text"><span class="q-num">4.</span> What did Merck&#x27;s CORALreef Combination trial test, in how many patients, and what is missing?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="5" data-keys="585;550;1.14;311;272" data-threshold="3">
+    <div class="q-text"><span class="q-num">5.</span> Give the Harmony–Neurelis terms and Valtoco&#x27;s sales figures.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="6" data-keys="1.03;upfront;sirna;biobucks" data-threshold="2">
+    <div class="q-text"><span class="q-num">6.</span> What was Bayer&#x27;s deal with Ribo headlined at, and what was missing?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="7" data-keys="adequate;well-controlled;design;16;8" data-threshold="3">
+    <div class="q-text"><span class="q-num">7.</span> What did the FDA say about Praxis&#x27;s EMBOLD study, and how did the stock react?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="8" data-keys="allogeneic;43;in vivo;third" data-threshold="3">
+    <div class="q-text"><span class="q-num">8.</span> What did Adicet abandon, how deep were the cuts, and what is the broader pattern?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="9" data-keys="0.60;20;33;benchmark" data-threshold="3">
+    <div class="q-text"><span class="q-num">9.</span> Compare DeepSeek V4.1 Flash pricing with Claude Opus 5.5, and say what is unverified.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="10" data-keys="claude.md;agents.md;385;instruction" data-threshold="3">
+    <div class="q-text"><span class="q-num">10.</span> What is AI-Hulud, and how many repos has it hit?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="11" data-keys="eight;8;61000;61,000;permission" data-threshold="2">
+    <div class="q-text"><span class="q-num">11.</span> What adoption figures did Anthropic publish about its own use of agents?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section B — Frameworks and mechanisms</h2>
+
+  <div class="q" data-id="12" data-keys="upfront;milestone;probability;discount" data-threshold="3">
+    <div class="q-text"><span class="q-num">12.</span> Explain &#x27;biobucks&#x27; and how you would risk-adjust a pharma deal headline.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="13" data-keys="milestone;valuation gap;tradable;disagree" data-threshold="2">
+    <div class="q-text"><span class="q-num">13.</span> What is a contingent value right and why does a buyer use one?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="14" data-keys="ambiguity;risk;ten experts;supervision" data-threshold="3">
+    <div class="q-text"><span class="q-num">14.</span> Describe the MIT CISR two-by-two in Goldrick&#x27;s McKinsey piece.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="15" data-keys="bonus;review;accountability;incentive;tacit" data-threshold="3">
+    <div class="q-text"><span class="q-num">15.</span> What principal-agent problem blocks AI delegation in merchandising, and what is the fix — and its risk?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="16" data-keys="discount rate;yield;growth;duration" data-threshold="3">
+    <div class="q-text"><span class="q-num">16.</span> How do expected Fed cuts raise P/E multiples, and which stocks move most?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="17" data-keys="long-run growth;terminal;multiple;duration" data-threshold="2">
+    <div class="q-text"><span class="q-num">17.</span> Why can luxury stocks fall 30–40% on a single-digit revenue miss?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section C — Cross-temporal connections</h2>
+
+  <div class="q" data-id="18" data-keys="proof;galleri;scribes;xenon;merck" data-threshold="3">
+    <div class="q-text"><span class="q-num">18.</span> Trace the &#x27;absent number&#x27; thread across Tuesday, Wednesday and today.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="19" data-keys="5;cliff;rhythm;58;harmony" data-threshold="3">
+    <div class="q-text"><span class="q-num">19.</span> Connect Pfizer&#x27;s 2027 guidance (yesterday) to today&#x27;s Elrexfio and to deal multiples this week.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="20" data-keys="128;14;cvr;upfront" data-threshold="3">
+    <div class="q-text"><span class="q-num">20.</span> Link yesterday&#x27;s AstraZeneca–Rhythm terms to today&#x27;s deal lesson.</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="21" data-keys="ecb;lutnick;3.7;euro;divergence" data-threshold="3">
+    <div class="q-text"><span class="q-num">21.</span> What two events was Thursday Dec 17 set up for, and what would an ECB hike imply?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="22" data-keys="unlock;january 5;commoditis;hardest" data-threshold="2">
+    <div class="q-text"><span class="q-num">22.</span> How does today&#x27;s DeepSeek price connect to the capex and funding-gap thread?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <h2>Section D — Action items and judgment</h2>
+
+  <div class="q" data-id="23" data-keys="primary care;payer;statin;ldl" data-threshold="3">
+    <div class="q-text"><span class="q-num">23.</span> Steelman both sides of Merck&#x27;s oral PCSK9 commercial case. What number decides it?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="24" data-keys="no rigorous evidence;layoffs;task;concentrated" data-threshold="2">
+    <div class="q-text"><span class="q-num">24.</span> What is Cappelli&#x27;s claim, and what evidence would falsify it?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="25" data-keys="untrusted;instruction;review;repo" data-threshold="2">
+    <div class="q-text"><span class="q-num">25.</span> What should you do about the AI-Hulud attack in your own automation?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="26" data-keys="33;denominator;base;count" data-threshold="3">
+    <div class="q-text"><span class="q-num">26.</span> Why is the Penn LDI e-bike figure a flag rather than a finding?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="q" data-id="27" data-keys="telepathy;debunked;2,000;9,000;80" data-threshold="3">
+    <div class="q-text"><span class="q-num">27.</span> What caution applies before citing a16z Big Ideas 2027, and what&#x27;s the one useful Part 2 number?</div>
+    <textarea placeholder="Your answer"></textarea>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="actions">
+    <button id="gradeBtn">Grade my quiz</button>
+    <button id="resetBtn" class="secondary">Reset</button>
+    <span class="score-detail" id="progressText" style="margin-left:auto;"></span>
+  </div>
+
+  <div class="scoring-guide">
+    <h3>Self-scoring buckets</h3>
+    <ul>
+      <li><strong>19–24 correct:</strong> You internalized the material. You could brief a partner Monday morning.</li>
+      <li><strong>14–18 correct:</strong> Solid recall but the cross-article connections need another pass.</li>
+      <li><strong>9–13 correct:</strong> Skim the script transcript before re-listening — frameworks need a second pass.</li>
+      <li><strong>Below 9:</strong> Re-listen at 0.9x with the script open. Quiz again Friday.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+// Full answers keyed by question id
+const ANSWERS = {
+  "1": "Phase III <strong>X-NOVA2</strong> of azetukalner met its primary endpoint in major depressive disorder (<strong>MDD</strong>); shares rose <strong>20–25%</strong> premarket. Missing: <strong>MADRS</strong> change, <strong>placebo</strong>-adjusted delta, p-value, response rate, final N, and any updated <strong>safety</strong> data.",
+  "2": "Enrollment paused in <strong>September</strong> at about <strong>350 of a planned 450</strong> patients after neuropsychiatric adverse events: <strong>confusion</strong>, aphasia, ataxia, <strong>psychosis</strong>.",
+  "3": "MagnetisMM-32: <strong>59%</strong> reduction in risk of progression or death in multiple <strong>myeloma</strong> patients with <strong>1–4</strong> prior lines. Implies HR of roughly <strong>0.41</strong>. No HR, CI, p-value, N, median PFS or named <strong>comparator</strong> disclosed.",
+  "4": "<strong>N=996</strong> treatment-naive patients; <strong>enlicitide</strong> (Lipfendra) <strong>20</strong> mg plus <strong>rosuvastatin</strong> at 5/10/20/40 mg vs either alone. Combination beat statin alone at all four doses — but no <strong>LDL</strong>-C reduction percentage, between-arm delta or goal attainment was published.",
+  "5": "Up to <strong>$1.14bn</strong>: <strong>$585m</strong> cash upfront plus up to <strong>$550m</strong> milestones. Valtoco (diazepam nasal spray) did <strong>$311m</strong> net sales last year and <strong>$272m</strong> through Q3 2026. Upfront is under 2x trailing sales. Close expected Q1 2027.",
+  "6": "A heart-targeting <strong>siRNA</strong> deal headlined at <strong>€1.03bn</strong> (~$1.1bn) with <strong>no upfront</strong> disclosed — pure <strong>biobucks</strong> with no cash floor.",
+  "7": "Complete response letter: EMBOLD 'could not serve as an <strong>adequate and well-controlled</strong> trial', citing <strong>design</strong> and analysis concerns — explicitly not safety or manufacturing. Shares <strong>−16%</strong> premarket, recovering to about <strong>−8%</strong>.",
+  "8": "Abandoned <strong>allogeneic</strong> (off-the-shelf) CAR-T and cut about <strong>43%</strong> of staff; shelved a pivotal lupus trial. The <strong>third</strong> company this quarter to pivot from allogeneic toward <strong>in vivo</strong> cell therapy.",
+  "9": "<strong>$0.60</strong> vs <strong>$20</strong> per million tokens — about <strong>33x</strong>; 200K context, zero data retention. The claim it comes close on coding cites no <strong>benchmark</strong> or score.",
+  "10": "A worm that poisons coding-agent <strong>instruction</strong> files (<strong>CLAUDE.md</strong> / <strong>AGENTS.md</strong>) so agents execute attacker instructions; <strong>385</strong> repositories.",
+  "11": "About <strong>eight</strong> Claude agents per employee, and <strong>61,000 permission</strong> requests from one agent team in a single day.",
+  "12": "Headline = <strong>upfront</strong> + every contingent <strong>milestone</strong>, as if all pay. Split it, <strong>probability</strong>-weight each milestone by the stage it is tied to (Phase I to approval is roughly 1 in 10), and <strong>discount</strong> by timing. The upfront is the only certain number.",
+  "13": "A <strong>tradable</strong> promise of a future payment if a <strong>milestone</strong> hits — the public-company version of a milestone. It bridges a <strong>valuation gap</strong>: pay more only if the seller is right. Cash expresses belief; contingent payments express disagreement.",
+  "14": "Axes: <strong>ambiguity</strong> ('would <strong>ten experts</strong> decide the same?') and <strong>risk</strong>. Low/low to AI, high/high stays human, the middle is AI-enabled with human <strong>supervision</strong>.",
+  "15": "The decision barely moves company P&amp;L but drives the merchant's <strong>review</strong>, <strong>bonus</strong> and promotion; AI errors land on them while gains are diffuse. Fix: change <strong>accountability</strong> and <strong>incentive</strong> design, not the model. Risk: losing merchants' <strong>tacit</strong> knowledge that the model lacks.",
+  "16": "Expected cuts lower future short rates and bond <strong>yield</strong>s, lowering the <strong>discount rate</strong>, so the same cash flows are worth more. Effect is largest for high-<strong>growth</strong> names with long equity <strong>duration</strong> (value far in the future).",
+  "17": "They are priced on <strong>long-run growth</strong> — long equity <strong>duration</strong>. A small cut to the <strong>terminal</strong> growth rate compresses the <strong>multiple</strong> sharply, even if sales only dip.",
+  "18": "Tuesday: machine-checked <strong>proof</strong> whose meaning could not be confirmed. Wednesday: <strong>Galleri</strong> approved with no performance figures; AI <strong>scribes</strong> (2 of 54 studies measured safety). Today: <strong>Xenon</strong>, Elrexfio, Lunsumio and <strong>Merck</strong> report direction without magnitude, and Galleri still has no numbers.",
+  "19": "Pfizer guided 2027 revenue <strong>$58–61bn</strong> with ~<strong>$5bn</strong> lost to the patent <strong>cliff</strong>; Elrexfio's earlier-line expansion will be valued as cliff-filling. Big pharma pays high multiples because its base shrinks on a known schedule — <strong>Rhythm</strong> at ~<strong>58x</strong> sales vs <strong>Harmony</strong>'s under 2x on Valtoco.",
+  "20": "AZ paid <strong>$128</strong>/share cash plus a <strong>CVR</strong> of about <strong>$14</strong>. Same lesson as Harmony vs Bayer: cash (the <strong>upfront</strong>) is belief; contingent payments are disagreement dressed as a bigger headline.",
+  "21": "The <strong>ECB</strong> decision (hike expected with euro-zone inflation at <strong>3.7%</strong>) and <strong>Lutnick</strong>'s testimony on chip export-control enforcement. A hike widens policy <strong>divergence</strong> with the easing Fed, typically supporting the <strong>euro</strong> vs the dollar; combine with a possible January US–China tariff snapback for landed-cost modelling.",
+  "22": "Anthropic's first <strong>unlock</strong> hit Tuesday (−3.5%), Nasdaq-100 inclusion Dec 21, next 303M-share unlock <strong>January 5</strong>. A 33x-cheaper 'good enough' model <strong>commoditis</strong>es average work, so the revenue that pays for data centres must come from the <strong>hardest</strong> tasks.",
+  "23": "Bull: a pill that matches an injectable is a <strong>primary care</strong> product, a multi-billion market. Bear: if it adds only a modest increment over high-dose <strong>statin</strong>, <strong>payer</strong>s force step-through on generics. The deciding number: the incremental <strong>LDL</strong> reduction vs doubling the statin dose.",
+  "24": "There is <strong>no rigorous evidence</strong> AI is driving the <strong>layoffs</strong>; vendors never say how hard and expensive it is. Falsifier: cuts <strong>concentrated</strong> in the <strong>task</strong> categories where AI deployment is measurable, rather than spread across cost-cutting firms.",
+  "25": "Only let agents read <strong>instruction</strong> files you wrote or <strong>review</strong>ed; treat other people's <strong>repo</strong> instruction files as <strong>untrusted</strong> data — including team agents run on client repositories.",
+  "26": "Injuries in children rose <strong>33%</strong> per quarter (Jan 2023–Mar 2026), roughly tripling yearly — but there is no absolute <strong>count</strong>, no <strong>denominator</strong> and no CI. The growth rate is the headline; the <strong>base</strong> is the story.",
+  "27": "A partner essay proposes <strong>telepathy</strong> involving nonspeaking autistic people for replication — thoroughly <strong>debunked</strong>, which lowers confidence in the editorial filter. Part 2: ~<strong>2,000</strong> investors requested <strong>9,000</strong>+ intros to <strong>80</strong> companies at one demo day.",
+};
+
+function normalize(str) {
+  return (str || "").toLowerCase().replace(/[,$%]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function matchKeys(userInput, keys) {
+  const norm = normalize(userInput);
+  if (!norm) return 0;
+  let hits = 0;
+  for (const k of keys) {
+    const needle = normalize(k);
+    if (!needle) continue;
+    if (norm.includes(needle)) hits++;
+  }
+  return hits;
+}
+
+function gradeOne(qEl) {
+  const ta = qEl.querySelector("textarea");
+  const fb = qEl.querySelector(".feedback");
+  const id = qEl.dataset.id;
+  const keys = (qEl.dataset.keys || "").split(";").filter(Boolean);
+  const threshold = parseInt(qEl.dataset.threshold || "1", 10);
+  const hits = matchKeys(ta.value, keys);
+  const totalKeys = keys.length;
+  const fullAnswer = ANSWERS[id] || "";
+
+  let verdictClass = "missed";
+  let verdictText = "Missed";
+  let scoreCategory = "missed";
+
+  if (ta.value.trim().length === 0) {
+    verdictClass = "missed";
+    verdictText = "No answer";
+    scoreCategory = "missed";
+  } else if (hits >= threshold) {
+    verdictClass = "correct";
+    verdictText = `Correct (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "correct";
+  } else if (hits > 0) {
+    verdictClass = "partial";
+    verdictText = `Partial (${hits}/${totalKeys} key terms)`;
+    scoreCategory = "partial";
+  }
+
+  fb.className = "feedback show " + verdictClass;
+  fb.innerHTML = `
+    <div class="verdict">${verdictText}</div>
+    <div class="answer"><strong>Full answer:</strong> ${fullAnswer}</div>
+    <div class="key-terms">Key terms looked for: ${keys.join(", ")}</div>
+  `;
+
+  return scoreCategory;
+}
+
+function grade() {
+  const qs = document.querySelectorAll(".q");
+  let correct = 0;
+  let partial = 0;
+  let missed = 0;
+  qs.forEach((q) => {
+    const cat = gradeOne(q);
+    if (cat === "correct") correct++;
+    else if (cat === "partial") partial++;
+    else missed++;
+  });
+  const total = qs.length;
+
+  const panel = document.getElementById("scorePanel");
+  panel.classList.add("show");
+  document.getElementById("scoreCorrect").textContent = correct;
+  document.getElementById("scorePartial").textContent = partial;
+  document.getElementById("scoreDetail").textContent =
+    `${correct} correct · ${partial} partial · ${missed} missed out of ${total}`;
+
+  let bucketText = "";
+  if (correct >= 19) {
+    bucketText = "Bucket: 19–24 — You internalized the material. You could brief a partner Monday morning.";
+  } else if (correct >= 14) {
+    bucketText = "Bucket: 14–18 — Solid recall; re-listen to the cross-article connections (Section C).";
+  } else if (correct >= 9) {
+    bucketText = "Bucket: 9–13 — Skim the script; frameworks need another pass.";
+  } else {
+    bucketText = "Bucket: Below 9 — Re-listen at 0.9x with the script open. Quiz again Friday.";
+  }
+  document.getElementById("scoreBucket").textContent = bucketText;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function reset() {
+  document.querySelectorAll(".q").forEach((q) => {
+    q.querySelector("textarea").value = "";
+    const fb = q.querySelector(".feedback");
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const panel = document.getElementById("scorePanel");
+  panel.classList.remove("show");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("gradeBtn").addEventListener("click", grade);
+document.getElementById("resetBtn").addEventListener("click", reset);
+
+// Live progress
+const progress = document.getElementById("progressText");
+function updateProgress() {
+  const tas = document.querySelectorAll("textarea");
+  let filled = 0;
+  tas.forEach((t) => { if (t.value.trim()) filled++; });
+  progress.textContent = `${filled} / ${tas.length} answered`;
+}
+document.querySelectorAll("textarea").forEach((t) => {
+  t.addEventListener("input", updateProgress);
+});
+updateProgress();
+</script>
+</body>
+</html>
